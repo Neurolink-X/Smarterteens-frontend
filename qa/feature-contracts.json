@@ -84,14 +84,17 @@
         "lib/academy-science.mjs",
         "lib/academy-hindi.mjs",
         "lib/academy-chapters.mjs",
-        "app/academy/chapters/page.jsx"
+        "app/academy/chapters/page.jsx",
+        "lib/academy-mock.mjs",
+        "app/academy/mock/page.jsx"
       ],
       "tests": [
         "tests/courses.test.mjs",
         "tests/curriculum.test.mjs",
         "tests/roadmap.test.mjs",
         "e2e/public.spec.mjs",
-        "tests/academy-methods.test.mjs"
+        "tests/academy-methods.test.mjs",
+        "tests/academy-mock.test.mjs"
       ],
       "pages": [
         "/courses",
@@ -108,7 +111,8 @@
         "/student",
         "/missions",
         "/academy",
-        "/academy/chapters"
+        "/academy/chapters",
+        "/academy/mock"
       ],
       "apis": []
     },
