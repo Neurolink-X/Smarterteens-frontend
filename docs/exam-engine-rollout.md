@@ -1,0 +1,2 @@
+# Timed institute assessment rollout
+Apply db/test-series-timing.sql after db/test-series.sql in a verified isolated database first. It preserves all existing untimed series, adds immutable start/deadline on first open for new timed series and rejects late submissions. Existing practice requires all answers and no autosave or auto-finalize is claimed. Aggregate analytics are owner-only, bounded to latest 100 series, and exclude unsubmitted scores. Test migrations and cross-tenant authorization before production. No existing data is removed.

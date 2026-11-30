@@ -12,3 +12,5 @@ test("SQL migration function delimiters and logo regex are intact",()=>{const sq
 
 import {buildPaper} from "../lib/paper-builder.mjs";
 test("reviewed paper IDs match the server-generated snapshot",()=>{const input={action:"create",title:"Reviewed practice",batch:id,fee:0,courses:["money"],count:3};const reviewedIds=buildPaper(input.courses,input.count).map(q=>q.id);assert.equal(seriesAction({...input,reviewedIds}).questions.length,3);assert.throws(()=>seriesAction({...input,reviewedIds:[...reviewedIds].reverse()}));});
+
+test("timed series and analytics requests validate duration",()=>{const b={action:"create",title:"Timed practice",batch:id,fee:0,courses:["money"],count:3};assert.equal(seriesAction({...b,duration_minutes:30}).duration_minutes,30);assert.equal(seriesAction(b).duration_minutes,0);assert.throws(()=>seriesAction({...b,duration_minutes:241}));assert.throws(()=>seriesAction({...b,duration_minutes:"30"}));assert.deepEqual(seriesAction({action:"analytics"}),{action:"analytics"});});

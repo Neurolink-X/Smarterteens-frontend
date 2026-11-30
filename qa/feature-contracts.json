@@ -640,7 +640,8 @@
         "lib/institute-brand.mjs",
         "app/api/v2/institute-brand/route.ts",
         "app/coaching/identity/page.jsx",
-        "app/institute-brand-banner.jsx"
+        "app/institute-brand-banner.jsx",
+        "db/test-series-timing.sql"
       ],
       "tests": [
         "tests/test-series.test.mjs",

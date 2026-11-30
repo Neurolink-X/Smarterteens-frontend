@@ -200,14 +200,14 @@ test("coaching test series tenant, plan and student boundaries",async({browser})
  expect((await rpc(auth.access_token,{action:"admin_list"})).status).toBe(403);
  const set=await rpc(ops.access_token,{action:"assign",institute:ad.institute.id,tier:"starter",revision:0});expect(set.status).toBe(200);
  const unrelated=await save(p,"invoice",{learner_id:learner.id,description:"QA unrelated fee",amount_paise:15000,due_on:"2026-11-30"});const unrelatedPaid=await save(p,"receipt",{invoice_id:unrelated.id,method:"cash"});
- const created=await api(p,{action:"create",title:"QA practice "+randomUUID(),batch:batch.id,fee:15000,courses:["money"],count:3});expect(created.status()).toBe(200);const series=(await created.json()).id;
+ const created=await api(p,{action:"create",title:"QA practice "+randomUUID(),batch:batch.id,fee:15000,courses:["money"],count:3,duration_minutes:30});expect(created.status()).toBe(200);const series=(await created.json()).id;
  expect((await api(q,{action:"publish",series})).ok()).toBe(false);expect((await api(p,{action:"publish",series})).ok()).toBe(true);
  expect((await api(p,{action:"enroll",series,learner:learner.id})).ok()).toBe(false);
  expect((await api(p,{action:"enroll",series,learner:learner.id,receipt:unrelatedPaid.id})).ok()).toBe(false);
  const invoice=await api(p,{action:"invoice",series,learner:learner.id});expect(invoice.status()).toBe(200);const invoiceId=(await invoice.json()).invoice;const paid=await save(p,"receipt",{invoice_id:invoiceId,method:"cash"});
  expect((await api(p,{action:"enroll",series,learner:learner.id,receipt:paid.id})).ok()).toBe(true);
- const open=await rpc(student.access_token,{action:"open",series,learner:learner.id});expect(open.status).toBe(200);const attempt=await open.json();expect(attempt.questions.every(x=>!Object.hasOwn(x,"answer"))).toBe(true);
- const submit=await rpc(student.access_token,{action:"submit",series,learner:learner.id,answers:[1,0,2]});expect(submit.status).toBe(200);expect((await submit.json()).score).toBe(3);
+ const open=await rpc(student.access_token,{action:"open",series,learner:learner.id});expect(open.status).toBe(200);const attempt=await open.json();expect(attempt.questions.every(x=>!Object.hasOwn(x,"answer"))).toBe(true);expect(Date.parse(attempt.deadline)-Date.parse(attempt.started_at)).toBe(1800000);const reopened=await rpc(student.access_token,{action:"open",series,learner:learner.id});expect((await reopened.json()).deadline).toBe(attempt.deadline);expect((await rpc(student.access_token,{action:"analytics"})).ok).toBe(false);
+ const submit=await rpc(student.access_token,{action:"submit",series,learner:learner.id,answers:[1,0,2]});expect(submit.status).toBe(200);expect((await submit.json()).score).toBe(3);const analytics=await api(p,{action:"analytics"});expect(analytics.ok()).toBe(true);const metrics=(await analytics.json()).series.find(x=>x.id===series);expect(metrics.submitted).toBe(1);expect(metrics.enrolled).toBe(1);expect(Number(metrics.average_percent)).toBe(100);const foreign=await api(q,{action:"analytics"});expect(foreign.ok()).toBe(true);expect((await foreign.json()).series.some(x=>x.id===series)).toBe(false);
  expect((await rpc(student.access_token,{action:"submit",series,learner:learner.id,answers:[1,0,2]})).ok).toBe(false);
  }finally{await a.close();await b.close();}
 });
