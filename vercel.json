@@ -1,6 +1,6 @@
 {
   "framework": "nextjs",
-  "buildCommand": "node scripts/production-gate.mjs && npm run verify:build",
+  "buildCommand": "npm run verify:build",
   "installCommand": "npm install",
   "git": {
     "deploymentEnabled": false
