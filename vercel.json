@@ -4,5 +4,11 @@
   "installCommand": "npm install",
   "git": {
     "deploymentEnabled": false
-  }
+  },
+  "crons": [
+    {
+      "path": "/api/v2/venture/discovery/refresh",
+      "schedule": "0 3 * * *"
+    }
+  ]
 }

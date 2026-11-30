@@ -12,7 +12,7 @@ const key=status.ANON_KEY||status.PUBLISHABLE_KEY;
 const admin=status.SERVICE_ROLE_KEY||status.SECRET_KEY;
 if(!key||!admin)throw Error("Local auth keys missing");
 for(const secret of [key,admin,db.password])if(secret)console.log("::add-mask::"+secret);
-for(const name of ["bootstrap","owner-pilot-admissions","owner-pilot-performance","coaching-memberships","coaching-attendance-write","coaching-revenue","manual-upi","learning-cloud","coaching-marketplace","platform-governance","test-series","test-series-timing","staging-qa-marker"]){
+for(const name of ["bootstrap","owner-pilot-admissions","owner-pilot-performance","coaching-memberships","coaching-attendance-write","coaching-revenue","manual-upi","learning-cloud","coaching-marketplace","platform-governance","test-series","test-series-timing","venture-discovery","staging-qa-marker"]){
  execFileSync("psql",[db.href,"-v","ON_ERROR_STOP=1","-f","db/"+name+".sql"],{stdio:["ignore","ignore","pipe"]});
 }
 async function call(path,body,apiKey,token){

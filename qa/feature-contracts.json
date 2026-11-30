@@ -700,7 +700,7 @@
       "positive": "Progress persists, source filter works, economic outputs update",
       "negative": "Invalid assumptions rejected; no guaranteed opportunity or certification",
       "integration": "Skills studio, home, course money and official research links",
-      "security": "No data collection, financial transactions or third-party scripts",
+      "security": "Public primary-source research metadata only; read-only public RLS, secret-protected daily ingestion, no student data or transactions.",
       "performance": "Local calculations and selected module only",
       "files": [
         "app/venture/page.jsx",
@@ -711,21 +711,32 @@
         "app/venture/intelligence.jsx",
         "app/api/v2/venture/intelligence/route.ts",
         "lib/future-ventures.mjs",
-        "app/venture/future-opportunities.jsx"
+        "app/venture/future-opportunities.jsx",
+        "app/venture/discovery.jsx",
+        "lib/venture-discovery.mjs",
+        "lib/server/venture-discovery-store.mjs",
+        "app/api/v2/venture/discovery/route.ts",
+        "app/api/v2/venture/discovery/refresh/route.ts",
+        "db/venture-discovery.sql"
       ],
       "tests": [
         "tests/venture-studio.test.mjs",
         "e2e/public.spec.mjs",
         "tests/opportunity-lab.test.mjs",
         "tests/venture-intelligence.test.mjs",
-        "tests/future-ventures.test.mjs"
+        "tests/future-ventures.test.mjs",
+        "tests/venture-discovery.test.mjs",
+        "e2e/staging.spec.mjs"
       ],
       "pages": [
         "/venture"
       ],
       "apis": [
-        "/api/v2/venture/intelligence"
-      ]
+        "/api/v2/venture/intelligence",
+        "/api/v2/venture/discovery",
+        "/api/v2/venture/discovery/refresh"
+      ],
+      "staging": true
     }
   ]
 }
