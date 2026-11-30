@@ -18,3 +18,6 @@ Private cloud practice snapshots, explicit save/restore, optimistic revisions an
 
 ## 2026-11-30 integration slice
 Portal now supports bounded category paging after membership and role validation, preserving existing RLS. Offset paging is a recent-record view, not a transaction-consistent export; concurrent insertions may change page boundaries. Knowledge hub and curated mentor APIs are public, bounded and independent of DB. Project portfolio is self-reported local-only evidence; no teacher verification, uploads or cloud sync yet. Hosted AI, real minor records, additional staff mutations, legal consent review, database provisioning and production verification remain gated.
+
+## Persistent practice and privacy hardening
+Practical activity attempts and correct checks now persist on the device, with one-day and seven-day review recommendations, explicit deletion and invalid history rejection. This is a transparent rule-based practice heuristic, not a validated mastery model. Updated pilot privacy disclosure links each separate local and cloud control; portfolio supports clearing all device records. API registry parity is enforced by CI. Teacher-verified cloud projects, legal guardian consent, hosted AI, real enrollment and production DB rollout remain gated, not represented as complete.
