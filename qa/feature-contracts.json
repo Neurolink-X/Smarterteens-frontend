@@ -76,13 +76,18 @@
         "app/missions/page.jsx",
         "lib/courses.mjs",
         "lib/curriculum.mjs",
-        "lib/roadmap.mjs"
+        "lib/roadmap.mjs",
+        "lib/lesson-enrichment.mjs",
+        "lib/academy-methods.mjs",
+        "app/academy/page.jsx",
+        "app/academy/practice.jsx"
       ],
       "tests": [
         "tests/courses.test.mjs",
         "tests/curriculum.test.mjs",
         "tests/roadmap.test.mjs",
-        "e2e/public.spec.mjs"
+        "e2e/public.spec.mjs",
+        "tests/academy-methods.test.mjs"
       ],
       "pages": [
         "/courses",
@@ -97,7 +102,8 @@
         "/course/design",
         "/course/data",
         "/student",
-        "/missions"
+        "/missions",
+        "/academy"
       ],
       "apis": []
     },

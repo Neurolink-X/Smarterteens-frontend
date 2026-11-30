@@ -25,3 +25,5 @@ test("new lessons support examples, activities and persisted progress without ch
  assert.deepEqual(progress.money,["cost"]);
  assert.ok(courseById("ai"));assert.ok(courseById("web"));
 });
+
+test("every existing lesson includes a worked example and independent task",()=>{assert.equal(courses.length,10);assert.equal(courses.reduce((n,c)=>n+c.lessons.length,0),33);for(const c of courses)for(const l of c.lessons){assert.ok(l.example?.length>15,c.id+"/"+l.id);assert.ok(l.activity?.length>15,c.id+"/"+l.id);}});
