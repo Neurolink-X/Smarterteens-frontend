@@ -1,0 +1,2 @@
+# Professional project challenges
+Ten bilingual simulated industry projects, task instructions, decision feedback, evidence rubric and risk controls. No added package or API request. Device-local self-review only. Educator assessment and full Hindi legacy lessons remain pending. Main post-merge CI RPC 404 addressed with explicit PostgREST reload and bounded empty RPC probe; exact-head verification still required. No deployment.

@@ -72,4 +72,5 @@ end;
 $venture_refresh$;
 revoke all on function public.st_commit_venture_refresh(jsonb) from public,anon,authenticated;
 grant execute on function public.st_commit_venture_refresh(jsonb) to service_role;
+notify pgrst, 'reload schema';
 commit;

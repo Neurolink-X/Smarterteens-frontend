@@ -678,11 +678,14 @@
       "performance": "Only one active lesson; no additional dependency or network request for checks",
       "files": [
         "lib/global-skills.mjs",
-        "app/skills/page.jsx"
+        "app/skills/page.jsx",
+        "app/skills/project-lab.jsx",
+        "lib/skill-projects.mjs"
       ],
       "tests": [
         "tests/global-skills.test.mjs",
-        "e2e/public.spec.mjs"
+        "e2e/public.spec.mjs",
+        "tests/skill-projects.test.mjs"
       ],
       "pages": [
         "/skills"

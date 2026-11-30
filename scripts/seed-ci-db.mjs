@@ -20,6 +20,13 @@ async function call(path,body,apiKey,token){
  if(!r.ok)throw Error("Local fixture request failed: "+path+" HTTP "+r.status);
  return r.json();
 }
+// PostgREST reload is asynchronous; check schema before starting actual fixture writes.
+const rpcExists=execFileSync("psql",[db.href,"-At","-c","select to_regprocedure('public.st_ingest_venture_signals(jsonb)') is not null and to_regprocedure('public.st_commit_venture_refresh(jsonb)') is not null;"],{encoding:"utf8"}).trim();
+if(rpcExists!=="t")throw Error("Research RPC migration missing");
+execFileSync("psql",[db.href,"-v","ON_ERROR_STOP=1","-c","notify pgrst, 'reload schema';"],{stdio:["ignore","ignore","pipe"]});
+let schemaReady=false;
+for(let attempt=0;attempt<20;attempt++){const probe=await fetch(url+"/rest/v1/rpc/st_ingest_venture_signals",{method:"POST",headers:{apikey:admin,...(admin.startsWith("eyJ")?{Authorization:"Bearer "+admin}:{}),"Content-Type":"application/json"},body:JSON.stringify({records:[]}),redirect:"error",signal:AbortSignal.timeout(5000)});if(probe.ok){if(await probe.json()!==0)throw Error("Unexpected empty archive probe result");schemaReady=true;break;}if(probe.status!==404)throw Error("Research RPC readiness HTTP "+probe.status);await probe.body?.cancel();await new Promise(resolve=>setTimeout(resolve,500));}
+if(!schemaReady)throw Error("PostgREST schema cache did not expose research RPC");
 // Verify archive writer handles duplicate URL or title without losing the rest of a batch.
 const signal={id:"a".repeat(64),fingerprint:"b".repeat(64),title:"Synthetic QA research",url:"https://pib.gov.in/test",published_at:new Date().toISOString(),source_id:"pib",source_name:"PIB",region:"India",kind:"policy",category:"AI & digital"};
 const archiveCall=records=>call("/rest/v1/rpc/st_ingest_venture_signals",{records},admin,admin.startsWith("eyJ")?admin:undefined);
