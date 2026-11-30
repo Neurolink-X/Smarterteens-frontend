@@ -38,11 +38,13 @@
         "app/legacy/[feature]/page.jsx",
         "next.config.mjs",
         "app/visual-art.jsx",
-        "app/marketing-poster.jsx"
+        "app/marketing-poster.jsx",
+        "lib/applied-pathways.mjs"
       ],
       "tests": [
         "e2e/public.spec.mjs",
-        "tests/legacy-migration.test.mjs"
+        "tests/legacy-migration.test.mjs",
+        "tests/applied-pathways.test.mjs"
       ],
       "pages": [
         "/",
@@ -91,7 +93,10 @@
         "lib/chapter-checks.mjs",
         "app/deep-studio.jsx",
         "lib/deep-studios.mjs",
-        "lib/studio-research.mjs"
+        "lib/studio-research.mjs",
+        "lib/applied-pathways.mjs",
+        "app/applied-pathways.jsx",
+        "app/student/learning-overview.jsx"
       ],
       "tests": [
         "tests/courses.test.mjs",
@@ -102,7 +107,8 @@
         "tests/academy-mock.test.mjs",
         "tests/mock-review.test.mjs",
         "tests/chapter-checks.test.mjs",
-        "tests/deep-studios.test.mjs"
+        "tests/deep-studios.test.mjs",
+        "tests/applied-pathways.test.mjs"
       ],
       "pages": [
         "/courses",
@@ -745,7 +751,9 @@
         "app/venture/export-academy.jsx",
         "lib/export-academy.mjs",
         "db/venture-scoped-writer.sql",
-        "lib/research-drafts.mjs"
+        "lib/research-drafts.mjs",
+        "lib/applied-pathways.mjs",
+        "app/venture/market-gap.jsx"
       ],
       "tests": [
         "tests/venture-studio.test.mjs",
@@ -755,7 +763,8 @@
         "tests/future-ventures.test.mjs",
         "tests/venture-discovery.test.mjs",
         "e2e/staging.spec.mjs",
-        "tests/export-academy.test.mjs"
+        "tests/export-academy.test.mjs",
+        "tests/applied-pathways.test.mjs"
       ],
       "pages": [
         "/venture"
