@@ -1,3 +1,5 @@
 import test from "node:test";import assert from "node:assert/strict";import {tiers,seriesAction} from "../lib/test-series.mjs";
 const id="10000000-0000-4000-8000-000000000001";
 test("tiers and validated question snapshot",()=>{assert.deepEqual(tiers.map(t=>t.id),["free","starter","enterprise"]);const v=seriesAction({action:"create",title:"Practice series",batch:id,fee:15000,courses:["money"],count:3});assert.equal(v.questions.length,3);assert.equal(v.questions[0].answer,1);assert.throws(()=>seriesAction({...v,courses:["money"],count:20}),RangeError);assert.throws(()=>seriesAction({action:"submit",series:id,learner:id,answers:[0,1,3]}),RangeError);assert.throws(()=>seriesAction({action:"assign",institute:id,tier:"business",revision:0}),RangeError);});
+
+test("opening and invoicing require both series and learner IDs",()=>{assert.throws(()=>seriesAction({action:"open",series:id}),RangeError);assert.equal(seriesAction({action:"invoice",series:id,learner:id}).learner,id);});

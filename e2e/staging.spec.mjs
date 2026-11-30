@@ -199,12 +199,14 @@ test("coaching test series tenant, plan and student boundaries",async({browser})
  const batch=ad.records.batch.find(x=>x.name==="QA Assigned batch"),learner=ad.records.learner.find(x=>x.code==="QA-ASSIGNED");
  expect((await rpc(auth.access_token,{action:"admin_list"})).status).toBe(403);
  const set=await rpc(ops.access_token,{action:"assign",institute:ad.institute.id,tier:"starter",revision:0});expect(set.status).toBe(200);
- const receipt=await save(p,"invoice",{learner_id:learner.id,description:"QA series fee",amount_paise:15000,due_on:"2026-11-30"});const paid=await save(p,"receipt",{invoice_id:receipt.id,method:"cash"});
+ const unrelated=await save(p,"invoice",{learner_id:learner.id,description:"QA unrelated fee",amount_paise:15000,due_on:"2026-11-30"});const unrelatedPaid=await save(p,"receipt",{invoice_id:unrelated.id,method:"cash"});
  const created=await api(p,{action:"create",title:"QA practice "+randomUUID(),batch:batch.id,fee:15000,courses:["money"],count:3});expect(created.status()).toBe(200);const series=(await created.json()).id;
  expect((await api(q,{action:"publish",series})).ok()).toBe(false);expect((await api(p,{action:"publish",series})).ok()).toBe(true);
  expect((await api(p,{action:"enroll",series,learner:learner.id})).ok()).toBe(false);
+ expect((await api(p,{action:"enroll",series,learner:learner.id,receipt:unrelatedPaid.id})).ok()).toBe(false);
+ const invoice=await api(p,{action:"invoice",series,learner:learner.id});expect(invoice.status()).toBe(200);const invoiceId=(await invoice.json()).invoice;const paid=await save(p,"receipt",{invoice_id:invoiceId,method:"cash"});
  expect((await api(p,{action:"enroll",series,learner:learner.id,receipt:paid.id})).ok()).toBe(true);
- const open=await rpc(student.access_token,{action:"open",series});expect(open.status).toBe(200);const attempt=await open.json();expect(attempt.questions.every(x=>!Object.hasOwn(x,"answer"))).toBe(true);
+ const open=await rpc(student.access_token,{action:"open",series,learner:learner.id});expect(open.status).toBe(200);const attempt=await open.json();expect(attempt.questions.every(x=>!Object.hasOwn(x,"answer"))).toBe(true);
  const submit=await rpc(student.access_token,{action:"submit",series,learner:learner.id,answers:[1,0,2]});expect(submit.status).toBe(200);expect((await submit.json()).score).toBe(3);
  expect((await rpc(student.access_token,{action:"submit",series,learner:learner.id,answers:[1,0,2]})).ok).toBe(false);
  }finally{await a.close();await b.close();}
