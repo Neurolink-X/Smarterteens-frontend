@@ -314,3 +314,15 @@ table td,table th{padding:10px;text-align:start;border-bottom:1px solid var(--li
 @media(max-width:620px){.poster-feature{grid-template-columns:minmax(0,1fr)}.marketing-poster{border-radius:14px}.page-poster{margin-bottom:18px}.trust-grid{gap:14px}.trust-grid article{padding-top:12px}.trust-panel .section-head{align-items:flex-start}}
 @media(max-width:360px){.trust-grid{grid-template-columns:minmax(0,1fr)}.learning-layout .actions>*{flex:1 1 100%}}
 @media print{.marketing-poster,.page-poster{display:none!important}}
+
+/* Give the student portrait its own visual column, rather than burying it among cards. */
+.home-hero{align-items:center}
+.hero-photo-stage{min-width:0;position:relative;align-self:center}
+.hero-photo-stage .poster-hero{margin:0;border-radius:24px;box-shadow:0 16px 38px #103f3d22}
+.hero-photo-stage .poster-hero .poster-photo{aspect-ratio:4/3;object-fit:cover;object-position:82% center}
+.home-hero .hero-workbench{grid-column:1/-1}
+.home-hero .workbench-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.home-hero .workbench-intro{margin:15px 0 12px}
+@media(max-width:800px){.hero-photo-stage .poster-hero .poster-photo{aspect-ratio:16/10;object-position:80% center}.home-hero .workbench-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.hero-photo-stage .poster-hero{border-radius:18px}.home-hero .hero-workbench{padding:14px}}
+@media print{.hero-photo-stage{display:none!important}}

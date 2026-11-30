@@ -110,6 +110,6 @@ test("major learning and educator pages render local contextual visuals",async({
 test("trust messaging and marketing posters use working local assets",async({page})=>{
  await page.goto("/");await expect(page.getByRole("heading",{name:"Real practice. Transparent learning."})).toBeVisible();await expect(page.locator(".trust-panel").getByRole("link",{name:"Privacy & safety"})).toHaveAttribute("href","/privacy");
  for(const [route,kind] of [["/","hero"],["/labs","labs"],["/mentor","mentor"],["/coaching","coaching"]]){
- await page.goto(route);const poster=page.locator('[data-poster="'+kind+'"]');await expect(poster).toBeVisible();const img=poster.locator("img");await img.scrollIntoViewIfNeeded();await expect.poll(()=>img.evaluate(e=>e.complete&&e.naturalWidth>0)).toBe(true);const src=await img.getAttribute("src");expect(src).toMatch(/^\/(visuals|posters)\//);
+ await page.goto(route);const poster=page.locator('[data-poster="'+kind+'"]');await expect(poster).toBeVisible();const img=poster.locator("img");await img.scrollIntoViewIfNeeded();await expect.poll(()=>img.evaluate(e=>e.complete&&e.naturalWidth>0)).toBe(true);await expect(poster).toHaveAttribute("data-art","photo");const src=await img.getAttribute("src");expect(src).toMatch(new RegExp("^/posters/"+kind+"-(960|1280)\\.webp$"));const active=await img.evaluate(e=>new URL(e.currentSrc).pathname);expect(active).toBe("/posters/"+kind+"-"+(await page.evaluate(()=>matchMedia("(max-width: 700px)").matches)?"640":kind==="hero"?"1280":"960")+".webp");
  }
 });

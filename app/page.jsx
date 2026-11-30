@@ -25,10 +25,11 @@ export default function Home(){
  <p className="hero-note">Free to explore <span aria-hidden="true">·</span> No account required <span aria-hidden="true">·</span> Learn at your pace</p>
  <Link className="hero-knowledge-link" href="/knowledge">Global knowledge hub <span aria-hidden="true">→</span></Link>
  </div>
+ <div className="hero-photo-stage"><MarketingPoster kind="hero" priority/></div>
  <div className="hero-visual hero-workbench">
  <div className="visual-top"><span>SMARTERTEENS / LEARNING STUDIO</span><span className="workbench-tag">EXPLORE</span></div>
  <div className="workbench-intro"><p>YOUR NEXT DISCOVERY</p><strong>Curiosity becomes capability.</strong></div>
- <MarketingPoster kind="hero" priority/><div className="workbench-grid">{destinations.map(d=><Link key={d.href} href={d.href} className="workbench-card"><div className="workbench-card-top"><span className={"workbench-symbol "+d.tone} aria-hidden="true">{d.symbol}</span><span className="workbench-index">{d.number}</span></div><span className="workbench-label">{d.label}</span><strong>{d.title}</strong><small>{d.description}</small><span className="workbench-arrow" aria-hidden="true">↗</span></Link>)}</div>
+ <div className="workbench-grid">{destinations.map(d=><Link key={d.href} href={d.href} className="workbench-card"><div className="workbench-card-top"><span className={"workbench-symbol "+d.tone} aria-hidden="true">{d.symbol}</span><span className="workbench-index">{d.number}</span></div><span className="workbench-label">{d.label}</span><strong>{d.title}</strong><small>{d.description}</small><span className="workbench-arrow" aria-hidden="true">↗</span></Link>)}</div>
  <div className="visual-bottom"><span>LEARN <b>→</b> APPLY <b>→</b> REFLECT</span><span>Self-paced learning</span></div>
  </div>
  </section>
