@@ -648,12 +648,15 @@
         "app/mentor/page.jsx",
         "app/student/portfolio/page.jsx",
         "app/api/v2/learning/knowledge/route.ts",
-        "app/api/v2/learning/mentor/route.ts"
+        "app/api/v2/learning/mentor/route.ts",
+        "lib/practical-rules.mjs",
+        "app/practical-rules.jsx"
       ],
       "tests": [
         "tests/knowledge-portfolio.test.mjs",
         "e2e/public.spec.mjs",
-        "scripts/smoke.mjs"
+        "scripts/smoke.mjs",
+        "tests/practical-rules.test.mjs"
       ],
       "pages": [
         "/knowledge",
@@ -752,7 +755,7 @@
       "positive": "Progress persists, source filter works, economic outputs update",
       "negative": "Invalid assumptions rejected; no guaranteed opportunity or certification",
       "integration": "Skills studio, home, course money and official research links",
-      "security": "Public primary-source research metadata only; read-only public RLS, secret-protected weekly ingestion, no student data or transactions.",
+      "security": "Public primary-source research metadata only; read-only public RLS, secret-protected twice-monthly ingestion, no student data or transactions.",
       "performance": "Local calculations and selected module only",
       "files": [
         "app/venture/page.jsx",
@@ -777,7 +780,8 @@
         "lib/applied-pathways.mjs",
         "app/venture/market-gap.jsx",
         "lib/research-papers.mjs",
-        "app/venture/research-papers.jsx"
+        "app/venture/research-papers.jsx",
+        "lib/research-cadence.mjs"
       ],
       "tests": [
         "tests/venture-studio.test.mjs",
@@ -789,7 +793,8 @@
         "e2e/staging.spec.mjs",
         "tests/export-academy.test.mjs",
         "tests/applied-pathways.test.mjs",
-        "tests/research-papers.test.mjs"
+        "tests/research-papers.test.mjs",
+        "tests/research-cadence.test.mjs"
       ],
       "pages": [
         "/venture"
