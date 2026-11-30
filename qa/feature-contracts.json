@@ -706,17 +706,23 @@
         "app/venture/page.jsx",
         "lib/venture-studio.mjs",
         "lib/opportunity-lab.mjs",
-        "app/venture/opportunity-lab.jsx"
+        "app/venture/opportunity-lab.jsx",
+        "lib/venture-intelligence.mjs",
+        "app/venture/intelligence.jsx",
+        "app/api/v2/venture/intelligence/route.ts"
       ],
       "tests": [
         "tests/venture-studio.test.mjs",
         "e2e/public.spec.mjs",
-        "tests/opportunity-lab.test.mjs"
+        "tests/opportunity-lab.test.mjs",
+        "tests/venture-intelligence.test.mjs"
       ],
       "pages": [
         "/venture"
       ],
-      "apis": []
+      "apis": [
+        "/api/v2/venture/intelligence"
+      ]
     }
   ]
 }
