@@ -390,3 +390,5 @@ h1,h2,h3,h4{font-family:var(--type-heading);font-weight:650;letter-spacing:-.025
 .sector-competency{display:grid;gap:10px}.sector-competency details{border:1px solid #d4e3dd;border-radius:12px;padding:12px}.sector-competency summary{cursor:pointer;font-weight:650}
 
 .sector-lesson{padding-block:10px}.sector-lesson h4{font-size:1.15rem;margin:10px 0}.sector-lesson fieldset{margin-block:10px}.future-visual{margin:12px 0}.future-visual figcaption{font-size:.8rem;color:var(--muted)}
+
+.industry-intelligence>details{border:1px solid #d5e3dd;border-radius:10px;padding:12px;margin:9px 0}.industry-intelligence summary{cursor:pointer;font-weight:650}.industry-intelligence h4{margin-top:18px}.industry-intelligence p{overflow-wrap:anywhere}

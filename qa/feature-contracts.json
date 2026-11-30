@@ -817,13 +817,16 @@
         "lib/sector-competency.mjs",
         "app/sector-competency.jsx",
         "app/sector-lessons.jsx",
-        "lib/sector-curriculum.mjs"
+        "lib/sector-curriculum.mjs",
+        "lib/industry-opportunities.mjs",
+        "app/industry-opportunities.jsx"
       ],
       "tests": [
         "tests/sector-learning.test.mjs",
         "e2e/public.spec.mjs",
         "tests/sector-competency.test.mjs",
-        "tests/sector-curriculum.test.mjs"
+        "tests/sector-curriculum.test.mjs",
+        "tests/industry-opportunities.test.mjs"
       ],
       "pages": [],
       "apis": []
