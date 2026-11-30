@@ -94,7 +94,8 @@
         "tests/roadmap.test.mjs",
         "e2e/public.spec.mjs",
         "tests/academy-methods.test.mjs",
-        "tests/academy-mock.test.mjs"
+        "tests/academy-mock.test.mjs",
+        "tests/mock-review.test.mjs"
       ],
       "pages": [
         "/courses",
@@ -219,7 +220,8 @@
         "app/coaching/paper/page.tsx",
         "app/pricing/page.jsx",
         "app/api/v2/coaching/estimate/route.ts",
-        "lib/paper-builder.mjs"
+        "lib/paper-builder.mjs",
+        "app/api/v2/coaching/paper/route.ts"
       ],
       "tests": [
         "tests/paper-builder.test.mjs",
@@ -234,7 +236,8 @@
         "/pricing"
       ],
       "apis": [
-        "/api/v2/coaching/estimate"
+        "/api/v2/coaching/estimate",
+        "/api/v2/coaching/paper"
       ]
     },
     {

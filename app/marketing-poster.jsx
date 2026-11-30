@@ -1,6 +1,6 @@
 import VisualArt from "./visual-art";
 const assets={hero:{large:1280,small:640,fallback:"knowledge"},labs:{large:960,small:640,fallback:"science"},mentor:{large:960,small:640,fallback:"mentor"},coaching:{large:960,small:640,fallback:"coaching"}};
-const available=(process.env.NEXT_PUBLIC_ST_POSTERS||"").split(",");
+const available=(process.env.NEXT_PUBLIC_ST_POSTERS??Object.keys(assets).join(",")).split(",");
 export default function MarketingPoster({kind,priority=false}){
  const a=assets[kind];if(!a)return null;
  const ready=available.includes(kind);

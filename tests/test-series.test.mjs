@@ -9,3 +9,6 @@ test("enterprise has no fixed series cap; branding rejects unsupported formats",
 
 import {readFileSync} from "node:fs";
 test("SQL migration function delimiters and logo regex are intact",()=>{const sql=readFileSync(new URL("../db/test-series.sql",import.meta.url),"utf8");assert.equal((sql.match(/\$\$/g)||[]).length,12);assert.doesNotMatch(sql,/ as \$(?!\$)|end \$;/);assert.ok(sql.includes("={0,2}$' then raise exception 'Invalid logo'"));});
+
+import {buildPaper} from "../lib/paper-builder.mjs";
+test("reviewed paper IDs match the server-generated snapshot",()=>{const input={action:"create",title:"Reviewed practice",batch:id,fee:0,courses:["money"],count:3};const reviewedIds=buildPaper(input.courses,input.count).map(q=>q.id);assert.equal(seriesAction({...input,reviewedIds}).questions.length,3);assert.throws(()=>seriesAction({...input,reviewedIds:[...reviewedIds].reverse()}));});
