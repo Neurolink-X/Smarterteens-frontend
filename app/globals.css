@@ -360,3 +360,15 @@ h1,h2,h3,h4{font-family:var(--type-heading);font-weight:650;letter-spacing:-.025
 @media(prefers-reduced-motion:reduce){.primary,.secondary,button{transition:none}}@media print{.premium-header,.footer-install{display:none!important}}
 
 @media(max-width:340px){.venture-page .skills-levels{grid-template-columns:repeat(2,minmax(0,1fr))}.venture-page .skills-levels button,.venture-page .skills-levels button:nth-last-child(-n+2){grid-column:auto}.venture-page .skills-levels button:last-child{grid-column:1/-1}.premium-header .brand{font-size:1rem}.premium-header .menu-toggle{padding-inline:9px}}
+
+/* Compact pathways and experiment workbench; scoped to avoid existing layout regressions. */
+.sector-pathways .sector-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.sector-steps>div,.lab-directory>a,.experiment-visual{border:1px solid #cfdfd9;border-radius:14px;padding:14px;background:#f5f9f7;min-width:0}
+.sector-steps p{margin:8px 0;line-height:1.55}
+.lab-directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.lab-directory>a{display:flex;flex-direction:column;gap:5px;text-decoration:none;color:inherit}
+.lab-directory small{font-weight:400;line-height:1.4}
+.knowledge-note summary{cursor:pointer;display:grid;gap:6px}.knowledge-note summary strong{font-size:1.15rem}
+.experiment-visual{display:grid;gap:8px;margin:16px 0}.experiment-visual meter{display:block;width:100%;height:14px}
+.trial-log details{padding:10px 0;border-bottom:1px solid #dce6e1}
+@media(max-width:560px){.sector-pathways .sector-steps{grid-template-columns:1fr}.lab-directory>a{padding:10px}.lab-directory small{font-size:.8rem}.sector-pathways select,.learning-progress select{max-width:100%}}
