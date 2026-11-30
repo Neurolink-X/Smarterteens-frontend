@@ -107,7 +107,8 @@
         "lib/studio-research.mjs",
         "lib/applied-pathways.mjs",
         "app/applied-pathways.jsx",
-        "app/student/learning-overview.jsx"
+        "app/student/learning-overview.jsx",
+        "lib/course-advancement.mjs"
       ],
       "tests": [
         "tests/courses.test.mjs",
@@ -119,7 +120,8 @@
         "tests/mock-review.test.mjs",
         "tests/chapter-checks.test.mjs",
         "tests/deep-studios.test.mjs",
-        "tests/applied-pathways.test.mjs"
+        "tests/applied-pathways.test.mjs",
+        "tests/course-advancement.test.mjs"
       ],
       "pages": [
         "/courses",
