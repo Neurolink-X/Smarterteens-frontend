@@ -100,3 +100,9 @@ test("shared layout rail and controls remain within viewport at narrow, tablet a
 });
 
 test("local hero and course illustrations load without remote assets; reduced motion is respected",async({page})=>{await page.emulateMedia({reducedMotion:"reduce"});await page.goto("/");const hero=page.locator(".hero-illustration");await expect(hero).toBeVisible();await expect.poll(()=>hero.evaluate(e=>e.complete&&e.naturalWidth>0)).toBe(true);await expect(hero).toHaveCSS("animation-name","none");await page.goto("/courses");const art=page.locator(".course-art img");await expect(art).toHaveCount(courses.length);for(const img of await art.all()){await img.scrollIntoViewIfNeeded();await expect.poll(()=>img.evaluate(e=>e.complete&&e.naturalWidth>0)).toBe(true);expect(await img.getAttribute("src")).toMatch(/^\/visuals\/[a-z-]+\.svg$/);expect(await img.getAttribute("loading")).toBe("lazy");}});
+
+test("major learning and educator pages render local contextual visuals",async({page})=>{
+ for(const [route,kind] of [["/labs","science"],["/labs/finance","money"],["/labs/cross-subject","science"],["/labs/practical","project"],["/future","future"],["/knowledge","knowledge"],["/mentor","mentor"],["/india-skills","knowledge"],["/student/portfolio","project"],["/student","data"],["/coaching","coaching"]]){
+ await page.goto(route);const img=page.locator('.illustrated-intro img[src="/visuals/'+kind+'.svg"]');await expect(img,route).toBeVisible();await img.scrollIntoViewIfNeeded();await expect.poll(()=>img.evaluate(e=>e.complete&&e.naturalWidth>0)).toBe(true);
+ }
+});
