@@ -39,12 +39,23 @@
         "next.config.mjs",
         "app/visual-art.jsx",
         "app/marketing-poster.jsx",
-        "lib/applied-pathways.mjs"
+        "lib/applied-pathways.mjs",
+        "app/brand-mark.jsx",
+        "app/install-app.jsx",
+        "app/manifest.js",
+        "lib/install-app.mjs",
+        "public/sw.js",
+        "public/pwa/brand.svg",
+        "public/pwa/icon-192.png",
+        "public/pwa/icon-512.png",
+        "public/pwa/maskable-512.png",
+        "public/pwa/apple-180.png"
       ],
       "tests": [
         "e2e/public.spec.mjs",
         "tests/legacy-migration.test.mjs",
-        "tests/applied-pathways.test.mjs"
+        "tests/applied-pathways.test.mjs",
+        "tests/install-app.test.mjs"
       ],
       "pages": [
         "/",
