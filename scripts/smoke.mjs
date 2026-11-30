@@ -30,3 +30,6 @@ assert.equal((await fetch(base+"/api/v2/learning/knowledge?subject=unknown")).st
 const mentor=await post("/api/v2/learning/mentor",{course:"money",lesson:"cost",mode:"hint"});assert.equal(mentor.status,200);assert.equal((await mentor.json()).engine,"curated-guidance");
 assert.equal((await post("/api/v2/learning/mentor",{course:"money",lesson:"cost",mode:"unknown"})).status,400);
 assert.equal((await post("/api/v2/learning/mentor",{course:"money",lesson:"cost",mode:"hint",prompt:"private"})).status,400);
+
+assert.equal((await fetch(base+"/api/v2/test-series")).status,401);
+assert.equal((await post("/api/v2/test-series",{action:"create"})).status,403);
