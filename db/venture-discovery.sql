@@ -32,4 +32,20 @@ grant select on public.st_venture_refresh to anon,authenticated;
 grant select,insert,update on public.st_venture_refresh to service_role;
 drop policy if exists venture_refresh_public_read on public.st_venture_refresh;
 create policy venture_refresh_public_read on public.st_venture_refresh for select to anon,authenticated using (true);
+-- Conflict on either the URL ID or normalized title is harmless, including changed headlines.
+create or replace function public.st_ingest_venture_signals(records jsonb) returns integer
+language plpgsql security invoker set search_path='' as $
+declare affected integer;
+begin
+ if jsonb_typeof(records) is distinct from 'array' or jsonb_array_length(records)>100 then raise exception 'Invalid research batch'; end if;
+ insert into public.st_venture_signals(id,fingerprint,title,url,published_at,source_id,source_name,region,kind,category)
+ select x.id,x.fingerprint,x.title,x.url,x.published_at,x.source_id,x.source_name,x.region,x.kind,x.category
+ from jsonb_to_recordset(records) as x(id text,fingerprint text,title text,url text,published_at timestamptz,source_id text,source_name text,region text,kind text,category text)
+ on conflict do nothing;
+ get diagnostics affected = row_count;
+ return affected;
+end;
+$;
+revoke all on function public.st_ingest_venture_signals(jsonb) from public,anon,authenticated;
+grant execute on function public.st_ingest_venture_signals(jsonb) to service_role;
 commit;

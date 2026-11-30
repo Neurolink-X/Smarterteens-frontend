@@ -20,6 +20,12 @@ async function call(path,body,apiKey,token){
  if(!r.ok)throw Error("Local fixture request failed: "+path+" HTTP "+r.status);
  return r.json();
 }
+// Verify archive writer handles duplicate URL or title without losing the rest of a batch.
+const signal={id:"a".repeat(64),fingerprint:"b".repeat(64),title:"Synthetic QA research",url:"https://pib.gov.in/test",published_at:new Date().toISOString(),source_id:"pib",source_name:"PIB",region:"India",kind:"policy",category:"AI & digital"};
+const archiveCall=records=>call("/rest/v1/rpc/st_ingest_venture_signals",{records},admin,admin.startsWith("eyJ")?admin:undefined);
+if(await archiveCall([signal])!==1)throw Error("Archive initial insert failed");
+if(await archiveCall([{...signal,title:"Changed title",fingerprint:"c".repeat(64)},{...signal,id:"d".repeat(64)},{...signal,id:"e".repeat(64),fingerprint:"f".repeat(64),title:"New research",url:"https://pib.gov.in/test2"}])!==1)throw Error("Archive deduplication failed");
+execFileSync("psql",[db.href,"-v","ON_ERROR_STOP=1","-c","delete from public.st_venture_signals;"],{stdio:["ignore","ignore","pipe"]});
 const values={STAGING_SUPABASE_URL:url,STAGING_SUPABASE_PUBLISHABLE_KEY:key,SUPABASE_URL:url,SUPABASE_PUBLISHABLE_KEY:key,ST_QA_LOCAL:"1"};
 let tenantA,tenantB,tokenA,tokenB;
 for(const label of ["A","B"]){
