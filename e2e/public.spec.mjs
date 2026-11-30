@@ -45,3 +45,19 @@ test("subscription landing requires authenticated access and makes no payment cl
 test("assessment draft review and cloud opt-in navigation",async({page})=>{await page.goto("/assessment-studio");await page.getByLabel("Import draft JSON").fill(JSON.stringify([{question:"Example?",options:["A","B","C","D"],answer:0,explanation:"Review this example."}]));await page.getByRole("button",{name:"Validate draft"}).click();await page.getByLabel("I checked this question, answer and factual claims.").check();await expect(page.getByText("1/1 items reviewed locally.",{exact:false})).toBeVisible();await page.goto("/student");await page.getByRole("link",{name:"Cloud practice history"}).click();await expect(page.getByRole("heading",{name:"Your cloud learning history"})).toBeVisible();});
 
 test("operations center has restricted entry and no unauthenticated records",async({page})=>{await page.goto("/admin/control");await page.getByRole("link",{name:"Platform operations"}).click();await expect(page.getByRole("heading",{name:"Platform operations center"})).toBeVisible();await expect(page.getByRole("heading",{name:"Registered accounts"})).toHaveCount(0);});
+
+test("financial intelligence predictions and calculations work without API requests",async({page})=>{
+ await page.goto("/labs");await page.getByRole("link",{name:"Financial intelligence lab"}).click();
+ await expect(page).toHaveURL(/\/labs\/finance$/);
+ let calls=0;page.on("request",r=>{if(new URL(r.url()).pathname.startsWith("/api/"))calls++;});
+ const budget=page.locator("#budget");
+ await expect(budget.getByText("₹1,000.00",{exact:true})).toBeVisible();
+ await budget.getByRole("radio").nth(1).check();await budget.getByRole("button",{name:"Check prediction"}).click();await expect(budget.getByRole("status")).toContainText("Try again");
+ await budget.getByRole("radio").nth(0).check();await budget.getByRole("button",{name:"Check prediction"}).click();await expect(budget.getByRole("status")).toContainText("Correct");
+ const income=budget.getByRole("slider").first();await income.focus();await income.press("Home");
+ await expect(budget.getByText("₹9,000.00",{exact:true})).toBeVisible();
+ await budget.getByRole("button",{name:"Reset budget"}).click();await expect(budget.getByText("₹1,000.00",{exact:true})).toBeVisible();
+ const loan=page.locator("#loan"),rate=loan.getByRole("slider").nth(1);await rate.focus();await rate.press("Home");
+ await expect(loan.getByText("₹2,000.00",{exact:true})).toBeVisible();
+ expect(calls).toBe(0);
+});

@@ -499,6 +499,33 @@
         "/api/ready"
       ],
       "staging": true
+    },
+    {
+      "id": "financial-intelligence",
+      "purpose": "Fictional budgeting, loan instalments and real purchasing power learning",
+      "roles": [
+        "visitor",
+        "student",
+        "teacher"
+      ],
+      "flow": "Predict → adjust bounded inputs → observe calculation → explain → mini project",
+      "positive": "Budget reconciles; zero-rate and positive-rate loan calculations; real purchasing power responds",
+      "negative": "Invalid numbers rejected; no negative rates or zero loan term",
+      "integration": "Labs, money and math courses, India skills",
+      "security": "Local fictional inputs only; no credentials or payments",
+      "performance": "No network computation or added dependency",
+      "files": [
+        "app/labs/finance/page.jsx",
+        "lib/financial-intelligence.mjs"
+      ],
+      "tests": [
+        "tests/financial-intelligence.test.mjs",
+        "e2e/public.spec.mjs"
+      ],
+      "pages": [
+        "/labs/finance"
+      ],
+      "apis": []
     }
   ]
 }

@@ -59,3 +59,6 @@ Acceptance: scenario feedback explains choices, multiple reasonable responses wh
 5. Add authenticated progress and guardian/teacher access only after dedicated database, authorization and privacy gates. Keep public pilot local-only until then.
 
 Definition of done per activity: unit/boundary tests, user-flow smoke tests, real 360–430px mobile and desktop browser checks, no console errors, accessible input/output, content/safety review, no regression to existing course IDs/progress and verified deployment. Use free-tier resources where practical; no paid service activation without approval. Batch related commits to limit Vercel builds.
+
+## Financial intelligence implementation slice (2026-11-30)
+Added local-only budget, fixed-rate EMI, simple/compound growth and purchasing-power experiments with prediction, feedback and project reflection. FIN-01/03/04 are partial: ledger reconciliation, amortization schedule, fees, risk and diversification, complete localization and independent content review remain queued. FIN-02 is linked to existing UPI safety practice, not a transaction simulator. FIN-05 is unchanged. Release requires CI and browser evidence; no real financial transactions or paid services.
