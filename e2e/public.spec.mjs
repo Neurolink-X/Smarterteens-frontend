@@ -79,3 +79,22 @@ test("source knowledge, mentor and project portfolio are connected",async({page}
 
 test("adaptive practice survives reload and supports explicit deletion",async({page})=>{await page.goto("/labs/practical");await page.getByRole("radio").nth(0).check();await page.getByRole("button",{name:"Check my reasoning"}).click();await expect(page.getByText("1/3 practice checks completed on this device")).toBeVisible();await page.reload();await expect(page.getByRole("heading",{name:"Engineering circuit"})).toBeVisible();page.once("dialog",d=>d.accept());await page.getByRole("button",{name:"Clear practical practice history"}).click();await expect(page.getByRole("heading",{name:"Fair experiment"})).toBeVisible();});
 test("privacy disclosure connects device and cloud deletion controls",async({page})=>{await page.goto("/privacy");await expect(page.getByRole("link",{name:"Manage cloud practice history"})).toHaveAttribute("href","/student/cloud");await page.getByRole("link",{name:"Project evidence"}).click();await expect(page.getByRole("button",{name:"Clear all device project evidence"})).toBeVisible();});
+
+test("premium homepage actions and keyboard navigation",async({page})=>{
+ await page.goto("/");await expect(page.getByRole("heading",{level:1})).toContainText("Build your future.");
+ const workbench=page.locator(".hero-workbench");await expect(workbench.getByRole("link")).toHaveCount(4);
+ for(const [name,path] of [["Financial intelligence","/labs/finance"],["Science & engineering","/labs/cross-subject"],["AI & technology","/future"],["Real-world challenges","/labs/practical"]])await expect(workbench.getByRole("link",{name:new RegExp(name)})).toHaveAttribute("href",path);
+ await page.setViewportSize({width:768,height:900});const menu=page.getByRole("button",{name:"Menu",exact:true});await menu.click();await expect(menu).not.toBeVisible();await expect(page.getByRole("navigation")).toBeVisible();await page.keyboard.press("Escape");await expect(page.getByRole("button",{name:"Menu",exact:true})).toBeFocused();await expect(page.getByRole("navigation")).not.toBeVisible();
+});
+test("shared layout rail and controls remain within viewport at narrow, tablet and desktop sizes",async({page})=>{
+ test.setTimeout(90000);
+ for(const width of [320,768,1024,1440]){
+  await page.setViewportSize({width,height:900});
+  for(const route of ["/","/courses","/course/money","/labs/finance","/coaching","/student/portfolio"]){
+   await page.goto(route);
+   await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
+   const result=await page.evaluate(()=>{const header=document.querySelector(".header-inner").getBoundingClientRect();const section=document.querySelector("main>section").getBoundingClientRect();const visible=[...document.querySelectorAll("main button,main input:not([type=hidden]),main select,main textarea")].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=="hidden");return {rail:Math.abs(header.left-section.left)<=2&&Math.abs(header.right-section.right)<=2,controls:visible.every(e=>{const r=e.getBoundingClientRect();return r.left>=-2&&r.right<=innerWidth+2;})};});
+   expect(result,route+" at "+width).toEqual({rail:true,controls:true});
+  }
+ }
+});
