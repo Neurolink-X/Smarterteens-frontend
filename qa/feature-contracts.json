@@ -80,7 +80,8 @@
         "lib/lesson-enrichment.mjs",
         "lib/academy-methods.mjs",
         "app/academy/page.jsx",
-        "app/academy/practice.jsx"
+        "app/academy/practice.jsx",
+        "lib/academy-science.mjs"
       ],
       "tests": [
         "tests/courses.test.mjs",
