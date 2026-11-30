@@ -1,0 +1,2 @@
+import test from "node:test";import assert from "node:assert/strict";import {stages,dimensions,rubricScore} from "../lib/sector-competency.mjs";
+test("four-stage rubric is bounded and not inferred from course completion",()=>{assert.equal(stages.length,4);assert.equal(dimensions.length,5);assert.deepEqual(rubricScore([3,2,1,0,3]),{score:9,max:15});assert.throws(()=>rubricScore([4,2,1,0,3]));});

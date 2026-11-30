@@ -1,0 +1,13 @@
+import {getUser,requestDb,reply,handleError,ApiError} from "../../../../../lib/pilot-server.mjs";
+import {readSmallJson} from "../../../../../lib/http.mjs";
+import {record} from "../../../../../lib/server/api-contract";
+import {sameOrigin} from "../../../../../lib/workspace.mjs";
+import {cloudExperimentInput} from "../../../../../lib/experiment-cloud.mjs";
+import {normalizeEvidence} from "../../../../../lib/future-research-studio.mjs";
+export const runtime="nodejs";
+async function scope(){const u=await getUser();const rows=await requestDb("/rest/v1/st_learning_accounts?select=user_id&user_id=eq."+u.id+"&active=eq.true&limit=1",{token:u.token});if(!rows[0])throw new ApiError(403,"Cloud experiments are invite-only");return u;}
+async function load(token:string,id:string){const rows=await requestDb("/rest/v1/st_cloud_experiments?select=records,revision,updated_at&user_id=eq."+id+"&limit=1",{token});return rows[0]||null;}
+function data(r:any){return {records:normalizeEvidence(r?.records),revision:r?.revision||0,updatedAt:r?.updated_at||null};}
+export async function GET(){try{const {token,id}=await scope();return reply(data(await load(token,id)));}catch(e){return handleError(e);}}
+export async function POST(req:Request){if(!sameOrigin(req))return reply({error:"Origin not permitted"},403);try{const {token,id}=await scope(),body=record(await readSmallJson(req,32768)),records=cloudExperimentInput(body.records),revision=body.revision;if(typeof revision!=="number"||!Number.isSafeInteger(revision)||revision<0)throw new RangeError("Invalid revision");const old=await load(token,id);if((old?.revision||0)!==revision)throw new ApiError(409,"Cloud copy changed; reload first");const rows=old?await requestDb("/rest/v1/st_cloud_experiments?user_id=eq."+id+"&revision=eq."+revision,{token,method:"PATCH",representation:true,body:{records,revision:revision+1}}):await requestDb("/rest/v1/st_cloud_experiments",{token,method:"POST",representation:true,body:{user_id:id,records}});if(!rows[0])throw new ApiError(409,"Cloud copy changed; reload first");return reply(data(rows[0]),old?200:201);}catch(e){return handleError(e);}}
+export async function DELETE(req:Request){if(!sameOrigin(req))return reply({error:"Origin not permitted"},403);try{const {token,id}=await scope(),body=record(await readSmallJson(req)),revision=body.revision;if(typeof revision!=="number"||!Number.isSafeInteger(revision)||revision<1)throw new RangeError("Invalid revision");const rows=await requestDb("/rest/v1/st_cloud_experiments?user_id=eq."+id+"&revision=eq."+revision,{token,method:"DELETE",representation:true});if(!rows[0])throw new ApiError(409,"Cloud copy changed; reload first");return reply({cleared:true});}catch(e){return handleError(e);}}

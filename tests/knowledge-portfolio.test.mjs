@@ -8,3 +8,7 @@ test("mentor is constrained to existing lessons and supported modes",()=>{for(co
 test("portfolio validates, trims, deduplicates and rejects unknown projects",()=>{const x={course:"money",goal:" Test goal ",method:"Trial method",result:"Recorded result",reflection:"Improve method"};let a=saveEvidence([],x);assert.equal(a[0].goal,"Test goal");assert.equal(saveEvidence(a,{...x,result:"New result"}).length,1);assert.deepEqual(normalizePortfolio([{...x,course:"unknown"}]),[]);assert.throws(()=>saveEvidence(a,{...x,goal:""}),RangeError);});
 
 test("multi-word knowledge search ignores spacing and supports example terms",()=>{assert.equal(knowledgeSearch("Technology","  HTML   labels ").length,1);assert.equal(knowledgeSearch("Engineering","virtual circuit").length,1);});
+
+test("commerce and non-technology notes are discoverable with linked foundations",()=>{assert.equal(knowledgeSearch("Commerce","contribution margin")[0].id,"commerce-unit-economics");assert.equal(knowledgeSearch("Business","cash flow")[0].id,"cash-forecast");assert.ok(knowledgeSearch("Research","controlled").length);});
+
+test("knowledge commerce aliases, learning skills, and guided steps work",()=>{assert.ok(knowledgeSearch("","e-commerce").some(k=>k.id==="commerce-unit-economics"));assert.ok(knowledgeSearch("Learning skills","recall").length);const r=mentorResponse("money","cost","concept");assert.ok(r.steps.length>=3&&r.example);assert.ok(mentorResponse("money","cost","hint").question);});

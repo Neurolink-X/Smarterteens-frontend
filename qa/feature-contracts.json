@@ -107,7 +107,12 @@
         "lib/studio-research.mjs",
         "lib/applied-pathways.mjs",
         "app/applied-pathways.jsx",
-        "app/student/learning-overview.jsx"
+        "app/student/learning-overview.jsx",
+        "lib/course-advancement.mjs",
+        "lib/competency.mjs",
+        "app/academy/competency/page.jsx",
+        "lib/applied-competency.mjs",
+        "app/academy/competency/applied-task.jsx"
       ],
       "tests": [
         "tests/courses.test.mjs",
@@ -119,7 +124,10 @@
         "tests/mock-review.test.mjs",
         "tests/chapter-checks.test.mjs",
         "tests/deep-studios.test.mjs",
-        "tests/applied-pathways.test.mjs"
+        "tests/applied-pathways.test.mjs",
+        "tests/course-advancement.test.mjs",
+        "tests/competency.test.mjs",
+        "tests/applied-competency.test.mjs"
       ],
       "pages": [
         "/courses",
@@ -137,7 +145,8 @@
         "/missions",
         "/academy",
         "/academy/chapters",
-        "/academy/mock"
+        "/academy/mock",
+        "/academy/competency"
       ],
       "apis": []
     },
@@ -211,7 +220,9 @@
         "lib/future-research-studio.mjs",
         "app/deep-studio.jsx",
         "lib/deep-studios.mjs",
-        "lib/studio-research.mjs"
+        "lib/studio-research.mjs",
+        "app/labs/model-diagram.tsx",
+        "app/labs/future-diagram.jsx"
       ],
       "tests": [
         "tests/learning.test.mjs",
@@ -471,19 +482,25 @@
         "db/learning-cloud.sql",
         "lib/cloud-progress.mjs",
         "app/api/v2/learning/cloud/route.ts",
-        "app/student/cloud/page.jsx"
+        "app/student/cloud/page.jsx",
+        "db/experiment-cloud.sql",
+        "app/api/v2/learning/experiments/route.ts",
+        "lib/experiment-cloud.mjs",
+        "app/student/cloud/experiment-sync.jsx"
       ],
       "tests": [
         "tests/cloud-assessment.test.mjs",
         "e2e/staging.spec.mjs",
         "e2e/public.spec.mjs",
-        "scripts/smoke.mjs"
+        "scripts/smoke.mjs",
+        "tests/experiment-cloud.test.mjs"
       ],
       "pages": [
         "/student/cloud"
       ],
       "apis": [
-        "/api/v2/learning/cloud"
+        "/api/v2/learning/cloud",
+        "/api/v2/learning/experiments"
       ],
       "staging": true
     },
@@ -575,11 +592,14 @@
       "files": [
         "app/labs/finance/page.jsx",
         "lib/financial-intelligence.mjs",
-        "app/labs/finance/practice.jsx"
+        "app/labs/finance/practice.jsx",
+        "lib/stock-learning.mjs",
+        "app/labs/finance/stock-learning.jsx"
       ],
       "tests": [
         "tests/financial-intelligence.test.mjs",
-        "e2e/public.spec.mjs"
+        "e2e/public.spec.mjs",
+        "tests/stock-learning.test.mjs"
       ],
       "pages": [
         "/labs/finance"
@@ -637,12 +657,15 @@
         "app/mentor/page.jsx",
         "app/student/portfolio/page.jsx",
         "app/api/v2/learning/knowledge/route.ts",
-        "app/api/v2/learning/mentor/route.ts"
+        "app/api/v2/learning/mentor/route.ts",
+        "lib/practical-rules.mjs",
+        "app/practical-rules.jsx"
       ],
       "tests": [
         "tests/knowledge-portfolio.test.mjs",
         "e2e/public.spec.mjs",
-        "scripts/smoke.mjs"
+        "scripts/smoke.mjs",
+        "tests/practical-rules.test.mjs"
       ],
       "pages": [
         "/knowledge",
@@ -741,7 +764,7 @@
       "positive": "Progress persists, source filter works, economic outputs update",
       "negative": "Invalid assumptions rejected; no guaranteed opportunity or certification",
       "integration": "Skills studio, home, course money and official research links",
-      "security": "Public primary-source research metadata only; read-only public RLS, secret-protected weekly ingestion, no student data or transactions.",
+      "security": "Public primary-source research metadata only; read-only public RLS, secret-protected twice-monthly ingestion, no student data or transactions.",
       "performance": "Local calculations and selected module only",
       "files": [
         "app/venture/page.jsx",
@@ -764,7 +787,10 @@
         "db/venture-scoped-writer.sql",
         "lib/research-drafts.mjs",
         "lib/applied-pathways.mjs",
-        "app/venture/market-gap.jsx"
+        "app/venture/market-gap.jsx",
+        "lib/research-papers.mjs",
+        "app/venture/research-papers.jsx",
+        "lib/research-cadence.mjs"
       ],
       "tests": [
         "tests/venture-studio.test.mjs",
@@ -775,7 +801,9 @@
         "tests/venture-discovery.test.mjs",
         "e2e/staging.spec.mjs",
         "tests/export-academy.test.mjs",
-        "tests/applied-pathways.test.mjs"
+        "tests/applied-pathways.test.mjs",
+        "tests/research-papers.test.mjs",
+        "tests/research-cadence.test.mjs"
       ],
       "pages": [
         "/venture"
@@ -786,6 +814,67 @@
         "/api/v2/venture/discovery/refresh"
       ],
       "staging": true
+    },
+    {
+      "id": "sector-research-pathways",
+      "purpose": "Cross-sector original research guides and practical learning progression, explicitly distinct from dated source evidence",
+      "roles": [
+        "visitor",
+        "student"
+      ],
+      "flow": "Search sector → choose pathway → foundation → advanced analysis → project → evidence",
+      "positive": "E-commerce aliases and non-tech pathways return a guide even with empty archive",
+      "negative": "Unknown topics disclose missing coverage and never fabricate findings",
+      "integration": "Academy, Knowledge Hub, Opportunity Radar and existing practical routes",
+      "security": "No user data collection or arbitrary upstream URL; no guaranteed commercial claims",
+      "performance": "Small static dataset; source checks explicit and bounded",
+      "files": [
+        "app/sector-pathways.jsx",
+        "lib/sector-learning.mjs",
+        "lib/sector-competency.mjs",
+        "app/sector-competency.jsx",
+        "app/sector-lessons.jsx",
+        "lib/sector-curriculum.mjs",
+        "lib/industry-opportunities.mjs",
+        "app/industry-opportunities.jsx",
+        "lib/industry-deep-dive.mjs",
+        "app/industry-deep-dive.jsx"
+      ],
+      "tests": [
+        "tests/sector-learning.test.mjs",
+        "e2e/public.spec.mjs",
+        "tests/sector-competency.test.mjs",
+        "tests/sector-curriculum.test.mjs",
+        "tests/industry-opportunities.test.mjs",
+        "tests/industry-deep-dive.test.mjs"
+      ],
+      "pages": [],
+      "apis": []
+    },
+    {
+      "id": "personal-study-resources",
+      "purpose": "Personal goal-based retrieval practice, bounded local spaced reviews, and curated external study collections",
+      "roles": [
+        "visitor",
+        "student"
+      ],
+      "flow": "Choose goal and time → read concept → answer → feedback and due date → revisit or apply in project",
+      "positive": "Valid answer creates dated review; due concepts come before new ones; resources resolve to known URLs",
+      "negative": "Reject repeated early review, invalid lesson or dates; malformed storage normalized; no mastery claim",
+      "integration": "My Learning, Knowledge Hub, Academy and existing course IDs",
+      "security": "Local records only, no personal identity or new API writes",
+      "performance": "Bounded by existing course lessons; no new dependency or polling",
+      "files": [
+        "lib/personal-learning.mjs",
+        "app/student/personal-study.jsx",
+        "app/learning-resources.jsx"
+      ],
+      "tests": [
+        "tests/personal-learning.test.mjs",
+        "e2e/public.spec.mjs"
+      ],
+      "pages": [],
+      "apis": []
     }
   ]
 }
