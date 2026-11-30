@@ -516,7 +516,8 @@
       "performance": "No network computation or added dependency",
       "files": [
         "app/labs/finance/page.jsx",
-        "lib/financial-intelligence.mjs"
+        "lib/financial-intelligence.mjs",
+        "app/labs/finance/practice.jsx"
       ],
       "tests": [
         "tests/financial-intelligence.test.mjs",
@@ -524,6 +525,33 @@
       ],
       "pages": [
         "/labs/finance"
+      ],
+      "apis": []
+    },
+    {
+      "id": "practical-studio",
+      "purpose": "Session-based applied learning with rule-based next activity and virtual robot",
+      "roles": [
+        "visitor",
+        "student",
+        "teacher"
+      ],
+      "flow": "Choose track → solve → feedback → next recommended activity → related course",
+      "positive": "Correct response advances foundation to applied cases",
+      "negative": "Wrong answer does not advance; invalid sensor stops",
+      "integration": "Existing courses, science experiments, projects and student roadmap",
+      "security": "No model calls, personal data or real device control",
+      "performance": "Local state only; no new dependencies",
+      "files": [
+        "app/labs/practical/page.jsx",
+        "lib/practical-studio.mjs"
+      ],
+      "tests": [
+        "tests/practical-studio.test.mjs",
+        "e2e/public.spec.mjs"
+      ],
+      "pages": [
+        "/labs/practical"
       ],
       "apis": []
     }

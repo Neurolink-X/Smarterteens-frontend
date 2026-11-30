@@ -62,3 +62,6 @@ Definition of done per activity: unit/boundary tests, user-flow smoke tests, rea
 
 ## Financial intelligence implementation slice (2026-11-30)
 Added local-only budget, fixed-rate EMI, simple/compound growth and purchasing-power experiments with prediction, feedback and project reflection. FIN-01/03/04 are partial: ledger reconciliation, amortization schedule, fees, risk and diversification, complete localization and independent content review remain queued. FIN-02 is linked to existing UPI safety practice, not a transaction simulator. FIN-05 is unchanged. Release requires CI and browser evidence; no real financial transactions or paid services.
+
+## Expanded delivery slice (2026-11-30)
+Financial lab adds fictional ledger, payment verification, amortization and fees, risk and invented classroom tax. Practical studio adds 15 original cases across five tracks, session-based foundation-first recommendations and fail-safe robot controller. Existing virtual science, shop, course and roadmap engines are linked rather than duplicated. Pending: full localization, educator review, longitudinal mastery, executable isolated coding playground, deeper robotics and career curricula, pronunciation feedback, current jurisdiction-specific tax content and live AI provider approval. No production migration or payment services. CI and preview verification required.

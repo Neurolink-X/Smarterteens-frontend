@@ -61,3 +61,11 @@ test("financial intelligence predictions and calculations work without API reque
  await expect(loan.getByText("₹2,000.00",{exact:true})).toBeVisible();
  expect(calls).toBe(0);
 });
+
+test("finance ledger and simulated banking require verification",async({page})=>{
+ await page.goto("/labs/finance");const ledger=page.locator("#ledger");await expect(ledger.getByText(/Mismatch/)).toBeVisible();await ledger.getByRole("checkbox").check();await expect(ledger.getByText(/Ledger reconciled/)).toBeVisible();
+ const upi=page.locator("#upi-practice");await upi.getByRole("combobox").selectOption("unknown");await expect(upi.getByRole("button")).toBeDisabled();await upi.getByRole("checkbox").check();await upi.getByRole("button").click();await expect(upi.getByRole("status")).toContainText("Stop");await upi.getByRole("combobox").selectOption("club");await upi.getByRole("checkbox").check();await upi.getByRole("button").click();await expect(upi.getByRole("status")).toContainText("no funds moved");
+});
+test("practical studio gives feedback, progresses and fails safe",async({page})=>{
+ await page.goto("/labs");await page.getByRole("link",{name:"Practical learning studio"}).click();await expect(page.getByRole("heading",{name:"Fair experiment"})).toBeVisible();await page.getByRole("radio").nth(1).check();await page.getByRole("button",{name:"Check my reasoning"}).click();await expect(page.getByRole("status")).toContainText("Try again");await page.getByRole("radio").nth(0).check();await page.getByRole("button",{name:"Check my reasoning"}).click();await page.getByRole("button",{name:"Next recommended activity"}).click();await expect(page.getByRole("heading",{name:"Engineering circuit"})).toBeVisible();await page.getByLabel("Learning track").selectOption("technology");await page.getByLabel("Sensor reading valid").uncheck();await expect(page.getByText("Review required",{exact:true})).toBeVisible();
+});

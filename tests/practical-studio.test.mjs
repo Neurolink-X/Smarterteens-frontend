@@ -1,0 +1,7 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {missions,groups,recommendMission,recordMission,robotDecision} from "../lib/practical-studio.mjs";
+import {courses} from "../lib/courses.mjs";
+test("all tracks have a foundation and two applied cases with valid course links",()=>{assert.equal(missions.length,15);assert.equal(new Set(missions.map(m=>m.id)).size,15);for(const g of groups){const track=missions.filter(m=>m.group===g);assert.equal(track.length,3);assert.equal(track[0].level,"foundation");for(const m of track){assert.ok(courses.some(c=>c.id===m.course));assert.ok(m.why&&m.task);assert.ok(m.answer>=0&&m.answer<m.options.length);}}});
+test("wrong answers retain recommendation and correct answers advance",()=>{for(const g of groups){let h={fake:true};let m=recommendMission(g,h);let wrong=recordMission(h,m.id,(m.answer+1)%3);assert.equal(wrong.correct,false);assert.equal(recommendMission(g,wrong.history).id,m.id);for(let i=0;i<3;i++){m=recommendMission(g,h);h=recordMission(h,m.id,m.answer).history;}assert.equal(recommendMission(g,h),null);assert.equal(h.fake,undefined);}assert.throws(()=>recordMission({},"missing",0),RangeError);});
+test("virtual robot stops at boundary and fails safe",()=>{assert.equal(robotDecision(20,true,20),"Stop");assert.equal(robotDecision(21,true,20),"Move in simulation");assert.equal(robotDecision(100,false,20),"Review required");assert.throws(()=>robotDecision(-1,true,20),RangeError);});
