@@ -717,7 +717,9 @@
         "lib/server/venture-discovery-store.mjs",
         "app/api/v2/venture/discovery/route.ts",
         "app/api/v2/venture/discovery/refresh/route.ts",
-        "db/venture-discovery.sql"
+        "db/venture-discovery.sql",
+        "app/venture/export-academy.jsx",
+        "lib/export-academy.mjs"
       ],
       "tests": [
         "tests/venture-studio.test.mjs",
@@ -726,7 +728,8 @@
         "tests/venture-intelligence.test.mjs",
         "tests/future-ventures.test.mjs",
         "tests/venture-discovery.test.mjs",
-        "e2e/staging.spec.mjs"
+        "e2e/staging.spec.mjs",
+        "tests/export-academy.test.mjs"
       ],
       "pages": [
         "/venture"
