@@ -1,0 +1,4 @@
+# Independent subject review register
+Version: Academy 2026-11-30. All 40 methods and any supplementary question variants are pending independent approval. The author is not an independent reviewer.
+Source index: CBSE 2026–27 official curriculum https://cbseacademic.nic.in/curriculum_2027.html and NCERT textbooks https://ncert.nic.in/textbook.php. The 54 groups are provisional thematic coverage; zero practice does not imply exclusion from the official syllabus. Detailed chapter/outcome mapping and official exam alignment remain pending.
+Review records must identify the content ID, exact revision, subject, reviewer name and relevant qualification, evidence, English/Hindi accuracy, answer verification, limitations, decision and date. Require independent teacher approval before marketing content as validated. Submit signed review in a separate PR; no student identifiers. No external reviewer engaged.

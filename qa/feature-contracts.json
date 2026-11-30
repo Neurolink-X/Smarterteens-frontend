@@ -81,7 +81,10 @@
         "lib/academy-methods.mjs",
         "app/academy/page.jsx",
         "app/academy/practice.jsx",
-        "lib/academy-science.mjs"
+        "lib/academy-science.mjs",
+        "lib/academy-hindi.mjs",
+        "lib/academy-chapters.mjs",
+        "app/academy/chapters/page.jsx"
       ],
       "tests": [
         "tests/courses.test.mjs",
@@ -104,7 +107,8 @@
         "/course/data",
         "/student",
         "/missions",
-        "/academy"
+        "/academy",
+        "/academy/chapters"
       ],
       "apis": []
     },
