@@ -326,3 +326,5 @@ table td,table th{padding:10px;text-align:start;border-bottom:1px solid var(--li
 @media(max-width:800px){.hero-photo-stage .poster-hero .poster-photo{aspect-ratio:16/10;object-position:80% center}.home-hero .workbench-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.hero-photo-stage .poster-hero{border-radius:18px}.home-hero .hero-workbench{padding:14px}}
 @media print{.hero-photo-stage{display:none!important}}
+
+.institute-brand-banner{display:flex;align-items:center;gap:16px;padding:clamp(16px,3vw,28px);border-radius:18px;margin:18px 0;min-width:0;overflow-wrap:anywhere}.institute-brand-banner img,.institute-brand-mark{width:64px;height:64px;flex:0 0 64px;border-radius:12px;object-fit:contain}.institute-brand-mark{display:grid;place-items:center;font-weight:800;font-size:1.4rem}.institute-brand-banner h2,.institute-brand-banner p{margin:0 0 4px}.institute-brand-banner>div{min-width:0}

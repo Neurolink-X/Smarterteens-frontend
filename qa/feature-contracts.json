@@ -611,14 +611,18 @@
       "positive": "Free and paid practice, exact receipt, server score and revisioned tier",
       "negative": "Cross-tenant, wrong receipt, unauthorized admin, duplicate attempt denied",
       "integration": "Owner workspace, member portal, commercial review, private PostgreSQL RPC",
-      "security": "No public answer keys from series RPC, explicit active-account and learner-link checks, no direct table access",
+      "security": "No public answer keys from series RPC, explicit active-account and learner-link checks, no direct table access; enterprise-only branding writes and tenant membership reads, bounded WebP data",
       "performance": "Bounded lists and transactional institute lock",
       "files": [
         "lib/test-series.mjs",
         "db/test-series.sql",
         "app/api/v2/test-series/route.ts",
         "app/coaching/tests/page.jsx",
-        "app/admin/plans/page.jsx"
+        "app/admin/plans/page.jsx",
+        "lib/institute-brand.mjs",
+        "app/api/v2/institute-brand/route.ts",
+        "app/coaching/identity/page.jsx",
+        "app/institute-brand-banner.jsx"
       ],
       "tests": [
         "tests/test-series.test.mjs",
@@ -628,10 +632,12 @@
       ],
       "pages": [
         "/coaching/tests",
-        "/admin/plans"
+        "/admin/plans",
+        "/coaching/identity"
       ],
       "apis": [
-        "/api/v2/test-series"
+        "/api/v2/test-series",
+        "/api/v2/institute-brand"
       ],
       "staging": true
     }

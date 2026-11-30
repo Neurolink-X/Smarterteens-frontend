@@ -30,7 +30,8 @@ export async function GET(req:Request):Promise<Response>{
  const rows=await requestDb("/rest/v1/"+tables[kind]+"?"+scoped,{token});
  return [kind,rows] as const;
  }));
- return reply({memberships:choices,institute:choices.find(m=>m.institute_id===instituteId),records:Object.fromEntries(entries.map(([kind,rows])=>[kind,rows.slice(0,100)])),hasMore:entries.some(([,rows])=>rows.length>100),nextByKind:Object.fromEntries(entries.map(([kind,rows])=>[kind,rows.length>100?100:null]))});
+ let brand=null;try{const identity=await requestDb("/rest/v1/rpc/st_brand_get",{token,method:"POST",body:{target:instituteId}});if(identity?.enabled)brand=identity.brand;}catch{/* Existing member records remain available if branding is not provisioned. */}
+ return reply({brand,memberships:choices,institute:choices.find(m=>m.institute_id===instituteId),records:Object.fromEntries(entries.map(([kind,rows])=>[kind,rows.slice(0,100)])),hasMore:entries.some(([,rows])=>rows.length>100),nextByKind:Object.fromEntries(entries.map(([kind,rows])=>[kind,rows.length>100?100:null]))});
  }catch(e){return handleError(e);}
 }
 

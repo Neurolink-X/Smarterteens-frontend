@@ -115,3 +115,5 @@ test("trust messaging and marketing posters use working local assets",async({pag
 });
 
 test("coaching test series and plan manager are connected, restricted before sign-in",async({page})=>{await page.goto("/coaching");await page.getByRole("link",{name:/Test series management/}).click();await expect(page.getByRole("heading",{name:"Institute test series"})).toBeVisible();await expect(page.getByRole("button",{name:"Create draft series"})).toHaveCount(0);await page.goto("/admin/plans");for(const name of ["Free","Starter","Enterprise"])await expect(page.getByRole("heading",{name,exact:true})).toBeVisible();await expect(page.getByRole("button",{name:"Assign plan"})).toHaveCount(0);});
+
+test("enterprise identity editor is connected and restricted before sign-in",async({page})=>{await page.goto("/coaching");await page.getByRole("link",{name:/Enterprise branding/}).click();await expect(page.getByRole("heading",{name:"Your school. Your coaching brand."})).toBeVisible();await expect(page.getByRole("button",{name:"Save institute identity"})).toHaveCount(0);});
