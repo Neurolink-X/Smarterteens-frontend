@@ -284,3 +284,33 @@ table td,table th{padding:10px;text-align:start;border-bottom:1px solid var(--li
 @media(max-width:400px){.section,.v3-hero,.header-inner,.footer-inner,.footer-bottom{padding-inline:16px}.home-hero h1,.catalog-intro h1{overflow-wrap:anywhere}.workbench-grid,.metric-grid,.footer-inner{grid-template-columns:repeat(2,minmax(0,1fr))}.workbench-card{min-width:0}.option{overflow-wrap:anywhere}.field,fieldset,form,article{min-width:0;max-width:100%}.section select:not(.field select){display:block;width:100%;margin-inline:0}.footer-brand p{overflow-wrap:anywhere}.site-header .brand{flex-shrink:1}.menu-toggle{flex-shrink:0}}
 @media(prefers-reduced-motion:reduce){.hero-illustration,.workbench-card,.toolkit-card{animation:none;transition:none;transform:none}}
 @media print{.topic-illustration,.hero-illustration{display:none!important}}
+
+/* Premium photography placement. Local fallback remains valid if optional media is not provisioned. */
+.marketing-poster{min-width:0;max-width:100%;overflow:hidden;border-radius:18px;background:#e6f1e9;isolation:isolate}
+.marketing-poster picture{display:block;width:100%}
+.marketing-poster .poster-photo{width:100%;height:auto;display:block;aspect-ratio:1672/941;object-fit:cover;margin:0;border-radius:0}
+.marketing-poster[data-art=vector]:not(.poster-hero){display:grid;place-items:center;aspect-ratio:16/7;background:radial-gradient(ellipse at center,#f4fbf2,#cfe7dc)}
+.marketing-poster[data-art=vector]:not(.poster-hero)>.topic-illustration{width:min(70%,280px);height:auto}
+.poster-hero{background:#12363c;margin:10px 0 14px}
+.poster-hero>.hero-illustration{margin:0}
+.poster-hero .poster-photo{aspect-ratio:1672/941}
+.page-poster{max-width:960px;margin:0 auto var(--space)}
+.page-poster .marketing-poster[data-art=photo]{max-width:960px}
+.poster-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:var(--space);padding:clamp(16px,3vw,28px);border:1px solid var(--line);border-radius:var(--card-radius);background:white}
+.poster-feature>div{min-width:0}
+.trust-panel{background:white;border:1px solid var(--line);border-radius:var(--card-radius);padding:clamp(16px,3vw,32px)}
+.trust-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.trust-grid article{min-width:0;border-top:1px solid var(--line);padding-top:15px}
+.trust-grid h3{font-size:1rem;margin:8px 0}
+.trust-grid p{font-size:.88rem;color:var(--muted);margin:0}
+.trust-number{display:inline-grid;place-items:center;background:#e1efe5;border-radius:10px;min-width:34px;height:34px;padding:5px;color:#08695d;font-size:.78rem;font-weight:800}
+/* Fix observed /course/money overflow at 320px without hiding content. */
+.section-head>*{min-width:0;max-width:100%}
+.section-head h1,.section-head h2,.learning-layout h1,.learning-layout h2,.learning-layout h3{overflow-wrap:anywhere}
+.learning-layout .lab,.learning-layout .learning-progress,.learning-layout .lesson-list,.learning-layout .lesson-list button{min-width:0;max-width:100%}
+.learning-layout fieldset{min-inline-size:0;max-inline-size:100%}
+.learning-layout legend{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:800px){.trust-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.poster-feature{grid-template-columns:minmax(0,1fr)}.marketing-poster{border-radius:14px}.page-poster{margin-bottom:18px}.trust-grid{gap:14px}.trust-grid article{padding-top:12px}.trust-panel .section-head{align-items:flex-start}}
+@media(max-width:360px){.trust-grid{grid-template-columns:minmax(0,1fr)}.learning-layout .actions>*{flex:1 1 100%}}
+@media print{.marketing-poster,.page-poster{display:none!important}}

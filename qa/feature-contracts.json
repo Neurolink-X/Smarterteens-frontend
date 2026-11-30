@@ -37,7 +37,8 @@
         "app/privacy/page.jsx",
         "app/legacy/[feature]/page.jsx",
         "next.config.mjs",
-        "app/visual-art.jsx"
+        "app/visual-art.jsx",
+        "app/marketing-poster.jsx"
       ],
       "tests": [
         "e2e/public.spec.mjs",
