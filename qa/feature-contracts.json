@@ -583,11 +583,14 @@
       "files": [
         "app/labs/finance/page.jsx",
         "lib/financial-intelligence.mjs",
-        "app/labs/finance/practice.jsx"
+        "app/labs/finance/practice.jsx",
+        "lib/stock-learning.mjs",
+        "app/labs/finance/stock-learning.jsx"
       ],
       "tests": [
         "tests/financial-intelligence.test.mjs",
-        "e2e/public.spec.mjs"
+        "e2e/public.spec.mjs",
+        "tests/stock-learning.test.mjs"
       ],
       "pages": [
         "/labs/finance"
@@ -819,14 +822,17 @@
         "app/sector-lessons.jsx",
         "lib/sector-curriculum.mjs",
         "lib/industry-opportunities.mjs",
-        "app/industry-opportunities.jsx"
+        "app/industry-opportunities.jsx",
+        "lib/industry-deep-dive.mjs",
+        "app/industry-deep-dive.jsx"
       ],
       "tests": [
         "tests/sector-learning.test.mjs",
         "e2e/public.spec.mjs",
         "tests/sector-competency.test.mjs",
         "tests/sector-curriculum.test.mjs",
-        "tests/industry-opportunities.test.mjs"
+        "tests/industry-opportunities.test.mjs",
+        "tests/industry-deep-dive.test.mjs"
       ],
       "pages": [],
       "apis": []
