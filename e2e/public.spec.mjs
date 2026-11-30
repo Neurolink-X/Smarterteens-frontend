@@ -133,3 +133,5 @@ test("academy student illustration loads and paper API validates settings",async
 test("chapter search opens a previously missing introductory lesson",async({page})=>{await page.goto("/academy/chapters");await page.getByLabel("Find a chapter").fill("Gravitation");await expect(page.getByRole("heading",{name:"Gravitation"})).toBeVisible();await page.getByText("Read the concept and example").click();await expect(page.getByRole("heading",{name:"Worked example"})).toBeVisible();});
 
 test("institute assessment has clear authorized loading state",async({page})=>{await page.goto("/coaching/tests");await expect(page.getByRole("button",{name:"Load authorized test series"})).toBeVisible();});
+
+test("paper import endpoint requires same-origin authorized access",async({page})=>{await page.goto("/coaching/tests");const response=await page.request.post("/api/v2/coaching/import",{headers:{"Content-Type":"application/pdf","Origin":"https://untrusted.invalid"},data:Buffer.from("%PDF-1.4 example")});expect(response.status()).toBe(403);});

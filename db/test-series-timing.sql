@@ -2,6 +2,9 @@
 begin;
 alter table st_private.test_series add column if not exists duration_minutes integer not null default 0 check(duration_minutes=0 or duration_minutes between 5 and 240);
 alter table st_private.test_enrollments add column if not exists started_at timestamptz;
+create table if not exists st_private.paper_import_usage(institute_id uuid not null references public.st_institutes(id),day date not null,used integer not null check(used between 1 and 5),primary key(institute_id,day));
+alter table st_private.paper_import_usage enable row level security;
+revoke all on st_private.paper_import_usage from public,anon,authenticated;
 create or replace function st_private.test_series_action(input jsonb) returns jsonb language plpgsql security definer set search_path='' as $$
 declare a text:=input->>'action'; tenant uuid; target uuid; learner uuid; receipt uuid; t text; rev integer; cap integer; price integer; n integer; score_value integer; invoice_ref uuid; page_offset integer:=0; s st_private.test_series%rowtype; e st_private.test_enrollments%rowtype; q jsonb; duration integer; deadline_value timestamptz; started_value timestamptz;
 begin
@@ -35,6 +38,13 @@ begin
    'enrollments',(select coalesce(jsonb_agg(to_jsonb(x)),'[]'::jsonb) from (select z.series_id,z.learner_id,l.code,z.score,z.submitted_at from st_private.test_enrollments z join public.st_learners l on l.id=z.learner_id where z.institute_id=tenant order by z.created_at desc,z.series_id,z.learner_id limit 100 offset page_offset) x));end if;
   return jsonb_build_object('offset',page_offset,'owner',false,'series',(select coalesce(jsonb_agg(to_jsonb(x)),'[]'::jsonb) from (select s.id,s.institute_id,s.title,s.status,s.fee_paise,jsonb_array_length(s.questions) question_count,z.learner_id,z.score,z.submitted_at,m.role from st_private.test_enrollments z join st_private.test_series s on s.id=z.series_id join public.st_memberships m on m.institute_id=z.institute_id and m.user_id=auth.uid() and m.active and m.role in ('student','guardian') join public.st_learner_access l on l.institute_id=z.institute_id and l.learner_id=z.learner_id and l.user_id=m.user_id and l.revoked_at is null and l.approved_at<=now() order by z.created_at desc limit 100 offset page_offset) x));
  end if;
+ if a='import_allow' then
+  if tenant is null then raise exception 'Institute owner required' using errcode='42501';end if;
+  if coalesce((select tier from st_private.institute_tiers where institute_id=tenant),'free')='free' then raise exception 'Paid plan required' using errcode='42501';end if;
+  insert into st_private.paper_import_usage(institute_id,day,used) values(tenant,(clock_timestamp() at time zone 'UTC')::date,1) on conflict(institute_id,day) do update set used=st_private.paper_import_usage.used+1 where st_private.paper_import_usage.used<5;
+  if not found then raise exception 'Daily import quota reached' using errcode='22023';end if;
+  return jsonb_build_object('allowed',true);
+ end if;
  if a='analytics' then
   if tenant is null then raise exception 'Institute owner required' using errcode='42501';end if;
   return jsonb_build_object('series',(select coalesce(jsonb_agg(to_jsonb(x) order by x.created_at desc),'[]'::jsonb) from (select s.id,s.title,s.status,s.created_at,jsonb_array_length(s.questions) question_count,count(z.learner_id)::integer enrolled,count(z.submitted_at)::integer submitted,round(avg(z.score)*100/jsonb_array_length(s.questions),1) average_percent,min(z.score) lowest_score,max(z.score) highest_score from st_private.test_series s left join st_private.test_enrollments z on z.series_id=s.id and z.institute_id=s.institute_id where s.institute_id=tenant group by s.id order by s.created_at desc limit 100) x));
@@ -52,7 +62,7 @@ begin
    n:=jsonb_array_length(input->'questions');if n<3 or n>20 then raise exception 'Invalid count' using errcode='22023';end if;
    for q in select value from jsonb_array_elements(input->'questions') loop
     if jsonb_typeof(q) is distinct from 'object' or jsonb_typeof(q->'question') is distinct from 'string' or length(q->>'question') not between 3 and 500 or jsonb_typeof(q->'options') is distinct from 'array' or jsonb_typeof(q->'answer') is distinct from 'number' then raise exception 'Invalid question' using errcode='22023';end if;
-    if jsonb_array_length(q->'options')<>3 or (q->>'answer') not in ('0','1','2') or exists(select 1 from jsonb_array_elements(q->'options') v where jsonb_typeof(v) <> 'string' or length(v#>>'{}') not between 1 and 300) then raise exception 'Invalid options' using errcode='22023';end if;
+    if jsonb_array_length(q->'options') not in (3,4) or (q->>'answer') not in ('0','1','2','3') or (q->>'answer')::integer>=jsonb_array_length(q->'options') or exists(select 1 from jsonb_array_elements(q->'options') v where jsonb_typeof(v) <> 'string' or length(v#>>'{}') not between 1 and 300) then raise exception 'Invalid options' using errcode='22023';end if;
    end loop;
    duration:=coalesce((input->>'duration_minutes')::integer,0);
    if duration<>0 and (duration<5 or duration>240) then raise exception 'Invalid duration' using errcode='22023';end if;
@@ -104,7 +114,8 @@ begin
   end if;
   if s.duration_minutes>0 and (e.started_at is null or clock_timestamp()>=e.started_at+make_interval(mins=>s.duration_minutes)) then raise exception 'Attempt deadline expired or not started' using errcode='22023';end if;
   if jsonb_typeof(input->'answers') is distinct from 'array' then raise exception 'Invalid answers' using errcode='22023';end if;
-  if jsonb_array_length(input->'answers')<>jsonb_array_length(s.questions) or exists(select 1 from jsonb_array_elements(input->'answers') v where jsonb_typeof(v)<>'number' or v::text not in ('0','1','2')) then raise exception 'Invalid answers' using errcode='22023';end if;
+  if jsonb_array_length(input->'answers')<>jsonb_array_length(s.questions) or exists(select 1 from jsonb_array_elements(input->'answers') v where jsonb_typeof(v)<>'number' or v::text not in ('0','1','2','3')) then raise exception 'Invalid answers' using errcode='22023';end if;
+  if exists(select 1 from jsonb_array_elements(s.questions) with ordinality as x(v,ord) where ((input->'answers')->>((ord-1)::integer))::integer>=jsonb_array_length(v->'options')) then raise exception 'Invalid option' using errcode='22023';end if;
   select count(*) into score_value from jsonb_array_elements(s.questions) with ordinality as x(v,ord) where v->'answer'=(input->'answers')->((ord-1)::integer);
   update st_private.test_enrollments set score=score_value,submitted_at=now() where series_id=s.id and learner_id=e.learner_id;
   return jsonb_build_object('score',score_value,'total',jsonb_array_length(s.questions));

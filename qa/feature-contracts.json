@@ -641,7 +641,9 @@
         "app/api/v2/institute-brand/route.ts",
         "app/coaching/identity/page.jsx",
         "app/institute-brand-banner.jsx",
-        "db/test-series-timing.sql"
+        "db/test-series-timing.sql",
+        "lib/paper-import.mjs",
+        "app/api/v2/coaching/import/route.ts"
       ],
       "tests": [
         "tests/test-series.test.mjs",
@@ -656,7 +658,8 @@
       ],
       "apis": [
         "/api/v2/test-series",
-        "/api/v2/institute-brand"
+        "/api/v2/institute-brand",
+        "/api/v2/coaching/import"
       ],
       "staging": true
     }
