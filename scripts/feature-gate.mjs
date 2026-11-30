@@ -18,6 +18,11 @@ for(const f of features){
 function walk(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>{const p=path.posix.join(dir,e.name);return e.isDirectory()?walk(p):[p];});}
 const sources=[...walk("app"),...walk("lib"),...walk("db"),"next.config.mjs"].filter(p=>/\.(?:m?[jt]sx?|css|sql)$/.test(p));
 for(const file of sources)assert.ok(registered.has(file),"Unregistered implementation: "+file+" — add purpose, role, flow and tests in qa/feature-contracts.json");
+const routes=new Set(walk("app/api").filter(p=>/\/route\.[jt]s$/.test(p)).map(p=>p.replace(/^app/,"").replace(/\/route\.[jt]s$/,"")));
+const apiRegistry=new Set(features.flatMap(f=>f.apis));
+for(const route of routes)assert.ok(apiRegistry.has(route),"Unregistered API "+route);
+for(const route of apiRegistry)assert.ok(routes.has(route),"Stale API registration "+route);
+console.log("API route parity verified: "+routes.size);
 const base=process.env.QA_BASE_SHA;
 if(process.env.GITHUB_ACTIONS==="true"&&!base)throw Error("QA_BASE_SHA is required in CI");
 if(base&&!/^0+$/.test(base)){

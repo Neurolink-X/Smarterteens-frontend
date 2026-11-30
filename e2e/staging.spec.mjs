@@ -67,6 +67,7 @@ test("assigned member dashboards, direct RLS, revoked and cross-tenant access",a
  const choices=await page.request.get(base+"/api/v2/portal");expect(choices.status()).toBe(200);
  const list=(await choices.json()).memberships;expect(list.map(x=>x.institute_id)).toEqual(label==="REVOKED"?[]:[tenant]);
  expect((await page.request.get(base+"/api/v2/portal?institute="+foreign)).status()).toBe(403);
+ expect((await page.request.get(base+"/api/v2/portal?institute="+foreign+"&kind=learner&offset=100")).status()).toBe(403);
  const r=await page.request.get(base+"/api/v2/portal?institute="+tenant);
  if(label==="REVOKED"){expect(r.status()).toBe(403);await expect(page.getByText("No active memberships.",{exact:false})).toBeVisible();}
  else{expect(r.status()).toBe(200);const d=await r.json();expect(Object.keys(d.records).sort()).toEqual([...kinds].sort());expect(d.records.learner.map(x=>x.code).filter(x=>codes.includes(x)).sort()).toEqual([...codes].sort());expect(d.records.learner.some(x=>x.code==="QA-FOREIGN")).toBe(false);if(!codes.includes("QA-UNASSIGNED"))expect(d.records.learner.some(x=>x.code==="QA-UNASSIGNED")).toBe(false);await page.getByRole("button",{name:"Open institute"}).click();await expect(page.getByRole("heading",{name:"Learner codes"})).toBeVisible();}
@@ -190,3 +191,27 @@ test("platform governance: exact totals, restricted directory, suspension and im
  await p.getByRole("button",{name:"System health"}).click();await p.getByRole("button",{name:"Run health check"}).click();await expect(p.getByRole("heading",{name:"Ready",exact:true})).toBeVisible();
  }finally{await ops.close();await owner.close();await teacher.close();}
 });
+
+test("coaching test series tenant, plan and student boundaries",async({browser})=>{
+ test.setTimeout(120000);const c=config();const a=await browser.newContext({baseURL:base}),b=await browser.newContext({baseURL:base});try{const p=await a.newPage(),q=await b.newPage();const ad=await login(p,process.env.STAGING_OWNER_A_EMAIL,process.env.STAGING_OWNER_A_PASSWORD);await login(q,process.env.STAGING_OWNER_B_EMAIL,process.env.STAGING_OWNER_B_PASSWORD);
+ const auth=await rawAuth(c,process.env.STAGING_OWNER_A_EMAIL,process.env.STAGING_OWNER_A_PASSWORD),ops=await rawAuth(c,process.env.STAGING_OPS_EMAIL,process.env.STAGING_OPS_PASSWORD),student=await rawAuth(c,process.env.STAGING_STUDENT_EMAIL,process.env.STAGING_STUDENT_PASSWORD);
+ const rpc=(token,input)=>raw(c,token,"rpc/st_test_series_action","","POST",{input});const api=(page,data)=>page.request.post(base+"/api/v2/test-series",{headers:{Origin:base},data});
+ const batch=ad.records.batch.find(x=>x.name==="QA Assigned batch"),learner=ad.records.learner.find(x=>x.code==="QA-ASSIGNED");
+ expect((await rpc(auth.access_token,{action:"admin_list"})).status).toBe(403);
+ const set=await rpc(ops.access_token,{action:"assign",institute:ad.institute.id,tier:"starter",revision:0});expect(set.status).toBe(200);
+ const unrelated=await save(p,"invoice",{learner_id:learner.id,description:"QA unrelated fee",amount_paise:15000,due_on:"2026-11-30"});const unrelatedPaid=await save(p,"receipt",{invoice_id:unrelated.id,method:"cash"});
+ const created=await api(p,{action:"create",title:"QA practice "+randomUUID(),batch:batch.id,fee:15000,courses:["money"],count:3});expect(created.status()).toBe(200);const series=(await created.json()).id;
+ expect((await api(q,{action:"publish",series})).ok()).toBe(false);expect((await api(p,{action:"publish",series})).ok()).toBe(true);
+ expect((await api(p,{action:"enroll",series,learner:learner.id})).ok()).toBe(false);
+ expect((await api(p,{action:"enroll",series,learner:learner.id,receipt:unrelatedPaid.id})).ok()).toBe(false);
+ const invoice=await api(p,{action:"invoice",series,learner:learner.id});expect(invoice.status()).toBe(200);const invoiceId=(await invoice.json()).invoice;const paid=await save(p,"receipt",{invoice_id:invoiceId,method:"cash"});
+ expect((await api(p,{action:"enroll",series,learner:learner.id,receipt:paid.id})).ok()).toBe(true);
+ const open=await rpc(student.access_token,{action:"open",series,learner:learner.id});expect(open.status).toBe(200);const attempt=await open.json();expect(attempt.questions.every(x=>!Object.hasOwn(x,"answer"))).toBe(true);
+ const submit=await rpc(student.access_token,{action:"submit",series,learner:learner.id,answers:[1,0,2]});expect(submit.status).toBe(200);expect((await submit.json()).score).toBe(3);
+ expect((await rpc(student.access_token,{action:"submit",series,learner:learner.id,answers:[1,0,2]})).ok).toBe(false);
+ }finally{await a.close();await b.close();}
+});
+
+test("enterprise branding is tenant-scoped and only owner can write",async()=>{const c=config();const [a,b,ops,student]=await Promise.all([rawAuth(c,process.env.STAGING_OWNER_A_EMAIL,process.env.STAGING_OWNER_A_PASSWORD),rawAuth(c,process.env.STAGING_OWNER_B_EMAIL,process.env.STAGING_OWNER_B_PASSWORD),rawAuth(c,process.env.STAGING_OPS_EMAIL,process.env.STAGING_OPS_PASSWORD),rawAuth(c,process.env.STAGING_STUDENT_EMAIL,process.env.STAGING_STUDENT_PASSWORD)]);const tenant=process.env.STAGING_TENANT_A;const rpc=(token,name,body)=>raw(c,token,"rpc/"+name,"","POST",body);const listing=await rpc(ops.access_token,"st_test_series_action",{input:{action:"admin_list"}});expect(listing.ok).toBe(true);const current=(await listing.json()).institutes.find(i=>i.id===tenant);if(current.tier!=="enterprise"){const set=await rpc(ops.access_token,"st_test_series_action",{input:{action:"assign",institute:tenant,tier:"enterprise",revision:current.revision}});expect(set.ok).toBe(true);}const initial=await rpc(a.access_token,"st_brand_get",{target:tenant});expect(initial.ok).toBe(true);const previous=await initial.json();const input={name:"QA School",headline:"Learn together",theme:"ocean",logo:"",revision:previous.brand?.revision||0};expect((await rpc(a.access_token,"st_brand_save",{input})).ok).toBe(true);expect((await rpc(student.access_token,"st_brand_save",{input})).ok).toBe(false);expect((await rpc(b.access_token,"st_brand_get",{target:tenant})).ok).toBe(false);const visible=await rpc(student.access_token,"st_brand_get",{target:tenant});expect(visible.ok).toBe(true);expect((await visible.json()).brand.name).toBe("QA School");});
+
+test("series page boundaries reject negative or non-page offsets",async()=>{const c=config(),a=await rawAuth(c,process.env.STAGING_OWNER_A_EMAIL,process.env.STAGING_OWNER_A_PASSWORD);for(const offset of [-100,1])expect((await raw(c,a.access_token,"rpc/st_test_series_action","","POST",{input:{action:"list",offset}})).ok).toBe(false);const good=await raw(c,a.access_token,"rpc/st_test_series_action","","POST",{input:{action:"list",offset:100}});expect(good.ok).toBe(true);expect((await good.json()).offset).toBe(100);});

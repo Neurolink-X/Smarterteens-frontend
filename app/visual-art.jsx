@@ -1,0 +1,3 @@
+// Pure presentational, local vector assets. No client runtime or remote fetch dependencies.
+const assets=new Set(["money","ai","science","web","algorithms","math","communication","energy","design","data","coaching","knowledge","project","future","mentor"]);
+export default function VisualArt({kind,hero=false}){const name=hero?"hero":assets.has(kind)?kind:"knowledge";return <img className={hero?"hero-illustration":"topic-illustration"} src={"/visuals/"+name+".svg"} alt="" aria-hidden="true" width={hero?560:280} height={hero?216:160} loading={hero?"eager":"lazy"} decoding="async" fetchPriority={hero?"high":"auto"}/>;}

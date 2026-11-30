@@ -24,3 +24,12 @@ assert.equal((await fetch(base+"/api/v2/marketplace?mode=manage")).status,401);
 assert.equal((await fetch(base+"/api/v2/admin")).status,401);
 const ready=await fetch(base+"/api/ready");assert.equal(ready.status,503);assert.equal((await ready.json()).status,"unavailable");
 console.log("HTTP smoke checks passed");
+
+const knowledge=await fetch(base+"/api/v2/learning/knowledge?subject=Science&q=climate");assert.equal(knowledge.status,200);assert.equal((await knowledge.json()).items.length,1);
+assert.equal((await fetch(base+"/api/v2/learning/knowledge?subject=unknown")).status,400);
+const mentor=await post("/api/v2/learning/mentor",{course:"money",lesson:"cost",mode:"hint"});assert.equal(mentor.status,200);assert.equal((await mentor.json()).engine,"curated-guidance");
+assert.equal((await post("/api/v2/learning/mentor",{course:"money",lesson:"cost",mode:"unknown"})).status,400);
+assert.equal((await post("/api/v2/learning/mentor",{course:"money",lesson:"cost",mode:"hint",prompt:"private"})).status,400);
+
+assert.equal((await fetch(base+"/api/v2/test-series")).status,401);
+assert.equal((await post("/api/v2/test-series",{action:"create"})).status,403);

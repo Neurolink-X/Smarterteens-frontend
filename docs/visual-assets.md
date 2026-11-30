@@ -1,0 +1,2 @@
+# Learning illustration system
+Original self-contained vector illustrations, not photos, external embeds or GIFs. Local assets: 16. Hero is eager with reserved dimensions; course and section illustrations lazy load. Finite CSS entrance and interaction transitions respect reduced motion. No new dependency, canvas, video or animation framework. Native decorative images are hidden from assistive technology; existing headings and explanatory text remain. Authenticated data views avoid decorative clutter. Visual regression and real mobile benchmarking remain release checks.
