@@ -18,7 +18,7 @@ test("new courses have unique ids and completable practice questions",()=>{
   assert.equal(new Set(courses.map(c=>c.id)).size,courses.length);
   for(const id of ["web","algorithms"]){
     const c=courseById(id);
-    assert.equal(c.lessons.length,3);
+    assert.equal(c.lessons.length,7);
     let progress={};
     for(const lesson of c.lessons){
       assert.ok(lesson.answer>=0&&lesson.answer<lesson.options.length);
