@@ -12,7 +12,7 @@ const key=status.ANON_KEY||status.PUBLISHABLE_KEY;
 const admin=status.SERVICE_ROLE_KEY||status.SECRET_KEY;
 if(!key||!admin)throw Error("Local auth keys missing");
 for(const secret of [key,admin,db.password])if(secret)console.log("::add-mask::"+secret);
-for(const name of ["bootstrap","owner-pilot-admissions","owner-pilot-performance","coaching-memberships","coaching-attendance-write","coaching-revenue","manual-upi","learning-cloud","coaching-marketplace","platform-governance","test-series","test-series-timing","venture-discovery","staging-qa-marker"]){
+for(const name of ["bootstrap","owner-pilot-admissions","owner-pilot-performance","coaching-memberships","coaching-attendance-write","coaching-revenue","manual-upi","learning-cloud","coaching-marketplace","platform-governance","test-series","test-series-timing","venture-discovery","venture-scoped-writer","staging-qa-marker"]){
  execFileSync("psql",[db.href,"-v","ON_ERROR_STOP=1","-f","db/"+name+".sql"],{stdio:["ignore","ignore","pipe"]});
 }
 async function call(path,body,apiKey,token){
@@ -33,6 +33,14 @@ const archiveCall=records=>call("/rest/v1/rpc/st_ingest_venture_signals",{record
 if(await archiveCall([signal])!==1)throw Error("Archive initial insert failed");
 if(await archiveCall([{...signal,title:"Changed title",fingerprint:"c".repeat(64)},{...signal,id:"d".repeat(64)},{...signal,id:"e".repeat(64),fingerprint:"f".repeat(64),title:"New research",url:"https://pib.gov.in/test2"}])!==1)throw Error("Archive deduplication failed");
 const sourceRows=["pib","nsf-news","nsf-funding","eu","qwen","deepseek"].map(id=>({id,status:"available",accepted:0}));const stamp=new Date(Date.now()-10000).toISOString();const commitArchive=run=>call("/rest/v1/rpc/st_commit_venture_refresh",{run},admin,admin.startsWith("eyJ")?admin:undefined);const saved=await commitArchive({checked_at:stamp,sources:sourceRows,rows:[signal]});if(saved.status!=="refreshed"||saved.inserted!==0)throw Error("Atomic archive refresh failed");const stale=await commitArchive({checked_at:stamp,sources:sourceRows,rows:[]});if(stale.status!=="superseded")throw Error("Late archive refresh not rejected");const outage=await commitArchive({checked_at:new Date().toISOString(),sources:sourceRows.map(x=>({...x,status:"unavailable"})),rows:[]});if(outage.status!=="all_sources_unavailable")throw Error("Archive outage state failed");const successStamp=execFileSync("psql",[db.href,"-At","-c","select (last_success_at is not null and last_success_at<checked_at) from public.st_venture_refresh where id=1;"],{encoding:"utf8"}).trim();if(successStamp!=="t")throw Error("Outage overwrote last successful refresh");execFileSync("psql",[db.href,"-v","ON_ERROR_STOP=1","-c","delete from public.st_venture_signals; delete from public.st_venture_refresh;"],{stdio:["ignore","ignore","pipe"]});
+// Verify the scoped writer through the public API, with no access to the credential table.
+const writer=randomBytes(32).toString("hex");console.log("::add-mask::"+writer);
+execFileSync("psql",[db.href,"-v","ON_ERROR_STOP=1","-c","insert into st_research_writer.credential(id,token_hash) values(1,sha256(convert_to('"+writer+"','UTF8')));"],{stdio:["ignore","ignore","pipe"]});
+const scopedRun={checked_at:new Date().toISOString(),sources:sourceRows,rows:[signal]};
+const scoped=token=>fetch(url+"/rest/v1/rpc/st_commit_venture_scoped",{method:"POST",headers:{apikey:key,...(key.startsWith("eyJ")?{Authorization:"Bearer "+key}:{}),"Content-Type":"application/json"},body:JSON.stringify({run:scopedRun,writer_token:token}),signal:AbortSignal.timeout(5000)});
+const rejected=await scoped("0".repeat(64));if(rejected.ok)throw Error("Wrong research credential accepted");await rejected.body?.cancel();
+const authorized=await scoped(writer);if(!authorized.ok)throw Error("Scoped research writer HTTP "+authorized.status);if((await authorized.json()).inserted!==1)throw Error("Scoped writer failed");
+execFileSync("psql",[db.href,"-v","ON_ERROR_STOP=1","-c","delete from public.st_venture_signals; delete from public.st_venture_refresh; delete from st_research_writer.credential;"],{stdio:["ignore","ignore","pipe"]});
 const values={STAGING_SUPABASE_URL:url,STAGING_SUPABASE_PUBLISHABLE_KEY:key,SUPABASE_URL:url,SUPABASE_PUBLISHABLE_KEY:key,ST_QA_LOCAL:"1"};
 let tenantA,tenantB,tokenA,tokenB;
 for(const label of ["A","B"]){

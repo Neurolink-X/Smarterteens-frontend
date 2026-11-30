@@ -731,7 +731,9 @@
         "app/api/v2/venture/discovery/refresh/route.ts",
         "db/venture-discovery.sql",
         "app/venture/export-academy.jsx",
-        "lib/export-academy.mjs"
+        "lib/export-academy.mjs",
+        "db/venture-scoped-writer.sql",
+        "lib/research-drafts.mjs"
       ],
       "tests": [
         "tests/venture-studio.test.mjs",
