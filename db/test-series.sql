@@ -45,13 +45,17 @@ alter table st_private.test_series enable row level security;
 alter table st_private.test_enrollments enable row level security;
 revoke all on st_private.institute_tiers,st_private.tier_events,st_private.test_series,st_private.test_enrollments from public,anon,authenticated;
 create function st_private.test_series_action(input jsonb) returns jsonb language plpgsql security definer set search_path='' as $$
-declare a text:=input->>'action'; tenant uuid; target uuid; learner uuid; receipt uuid; t text; rev integer; cap integer; price integer; n integer; score_value integer; invoice_ref uuid; s st_private.test_series%rowtype; e st_private.test_enrollments%rowtype; q jsonb;
+declare a text:=input->>'action'; tenant uuid; target uuid; learner uuid; receipt uuid; t text; rev integer; cap integer; price integer; n integer; score_value integer; invoice_ref uuid; page_offset integer:=0; s st_private.test_series%rowtype; e st_private.test_enrollments%rowtype; q jsonb;
 begin
  if input is null or octet_length(input::text)>30000 then raise exception 'Request too large' using errcode='22023';end if;
  if not st_private.account_allowed() then raise exception 'Verified active account required' using errcode='42501'; end if;
+ if a in ('list','admin_list') then
+  page_offset:=coalesce((input->>'offset')::integer,0);
+  if page_offset<0 or page_offset%100<>0 then raise exception 'Invalid page' using errcode='22023';end if;
+ end if;
  if a='admin_list' or a='assign' then
   if not st_private.is_admin() then raise exception 'Platform admin required' using errcode='42501'; end if;
-  if a='admin_list' then return jsonb_build_object('institutes',(select coalesce(jsonb_agg(to_jsonb(x)),'[]'::jsonb) from (select i.id,i.name,coalesce(p.tier,'free') tier,coalesce(p.revision,0) revision from public.st_institutes i left join st_private.institute_tiers p on p.institute_id=i.id order by i.id limit 101) x)); end if;
+  if a='admin_list' then return jsonb_build_object('offset',page_offset,'institutes',(select coalesce(jsonb_agg(to_jsonb(x)),'[]'::jsonb) from (select i.id,i.name,coalesce(p.tier,'free') tier,coalesce(p.revision,0) revision from public.st_institutes i left join st_private.institute_tiers p on p.institute_id=i.id order by i.id limit 100 offset page_offset) x)); end if;
   tenant:=(input->>'institute')::uuid;t:=input->>'tier';rev:=(input->>'revision')::integer;
   if t is null or t not in ('free','starter','enterprise') or rev is null or rev<0 then raise exception 'Invalid tier' using errcode='22023';end if;
   perform 1 from public.st_institutes where id=tenant for update;
@@ -64,14 +68,14 @@ begin
  end if;
  select id into tenant from public.st_institutes where owner_id=auth.uid();
  if a='list' then
-  if tenant is not null then return jsonb_build_object('owner',true,'tier',coalesce((select tier from st_private.institute_tiers where institute_id=tenant),'free'),
-   'batches',(select coalesce(jsonb_agg(to_jsonb(x)),'[]'::jsonb) from (select id,name from public.st_batches where institute_id=tenant order by created_at desc limit 100) x),
-   'learners',(select coalesce(jsonb_agg(to_jsonb(x)),'[]'::jsonb) from (select id,code,batch_id from public.st_learners where institute_id=tenant order by created_at desc limit 100) x),
-   'feeInvoices',(select coalesce(jsonb_agg(to_jsonb(x)),'[]'::jsonb) from (select series_id,learner_id,invoice_id from st_private.test_fee_invoices where institute_id=tenant limit 100) x),
-   'receipts',(select coalesce(jsonb_agg(to_jsonb(x)),'[]'::jsonb) from (select r.id,i.id invoice_id,i.learner_id,r.amount_paise,i.description from public.st_receipts r join public.st_invoices i on i.id=r.invoice_id and i.institute_id=r.institute_id where r.institute_id=tenant and not exists(select 1 from st_private.test_enrollments z where z.receipt_id=r.id) order by r.created_at desc limit 100) x),
-   'series',(select coalesce(jsonb_agg(to_jsonb(x)),'[]'::jsonb) from (select id,batch_id,title,fee_paise,status,jsonb_array_length(questions) question_count from st_private.test_series where institute_id=tenant order by created_at desc,id desc limit 100) x),
-   'enrollments',(select coalesce(jsonb_agg(to_jsonb(x)),'[]'::jsonb) from (select z.series_id,z.learner_id,l.code,z.score,z.submitted_at from st_private.test_enrollments z join public.st_learners l on l.id=z.learner_id where z.institute_id=tenant order by z.created_at desc limit 100) x));end if;
-  return jsonb_build_object('owner',false,'series',(select coalesce(jsonb_agg(to_jsonb(x)),'[]'::jsonb) from (select s.id,s.title,s.status,s.fee_paise,jsonb_array_length(s.questions) question_count,z.learner_id,z.score,z.submitted_at,m.role from st_private.test_enrollments z join st_private.test_series s on s.id=z.series_id join public.st_memberships m on m.institute_id=z.institute_id and m.user_id=auth.uid() and m.active and m.role in ('student','guardian') join public.st_learner_access l on l.institute_id=z.institute_id and l.learner_id=z.learner_id and l.user_id=m.user_id and l.revoked_at is null and l.approved_at<=now() order by z.created_at desc limit 100) x));
+  if tenant is not null then return jsonb_build_object('offset',page_offset,'owner',true,'tier',coalesce((select tier from st_private.institute_tiers where institute_id=tenant),'free'),
+   'batches',(select coalesce(jsonb_agg(to_jsonb(x)),'[]'::jsonb) from (select id,name from public.st_batches where institute_id=tenant order by created_at desc,id desc limit 100 offset page_offset) x),
+   'learners',(select coalesce(jsonb_agg(to_jsonb(x)),'[]'::jsonb) from (select id,code,batch_id from public.st_learners where institute_id=tenant order by created_at desc,id desc limit 100 offset page_offset) x),
+   'feeInvoices',(select coalesce(jsonb_agg(to_jsonb(x)),'[]'::jsonb) from (select series_id,learner_id,invoice_id from st_private.test_fee_invoices where institute_id=tenant order by series_id,learner_id limit 100 offset page_offset) x),
+   'receipts',(select coalesce(jsonb_agg(to_jsonb(x)),'[]'::jsonb) from (select r.id,i.id invoice_id,i.learner_id,r.amount_paise,i.description from public.st_receipts r join public.st_invoices i on i.id=r.invoice_id and i.institute_id=r.institute_id where r.institute_id=tenant and not exists(select 1 from st_private.test_enrollments z where z.receipt_id=r.id) order by r.created_at desc,r.id desc limit 100 offset page_offset) x),
+   'series',(select coalesce(jsonb_agg(to_jsonb(x)),'[]'::jsonb) from (select id,batch_id,title,fee_paise,status,jsonb_array_length(questions) question_count from st_private.test_series where institute_id=tenant order by created_at desc,id desc limit 100 offset page_offset) x),
+   'enrollments',(select coalesce(jsonb_agg(to_jsonb(x)),'[]'::jsonb) from (select z.series_id,z.learner_id,l.code,z.score,z.submitted_at from st_private.test_enrollments z join public.st_learners l on l.id=z.learner_id where z.institute_id=tenant order by z.created_at desc,z.series_id,z.learner_id limit 100 offset page_offset) x));end if;
+  return jsonb_build_object('offset',page_offset,'owner',false,'series',(select coalesce(jsonb_agg(to_jsonb(x)),'[]'::jsonb) from (select s.id,s.institute_id,s.title,s.status,s.fee_paise,jsonb_array_length(s.questions) question_count,z.learner_id,z.score,z.submitted_at,m.role from st_private.test_enrollments z join st_private.test_series s on s.id=z.series_id join public.st_memberships m on m.institute_id=z.institute_id and m.user_id=auth.uid() and m.active and m.role in ('student','guardian') join public.st_learner_access l on l.institute_id=z.institute_id and l.learner_id=z.learner_id and l.user_id=m.user_id and l.revoked_at is null and l.approved_at<=now() order by z.created_at desc limit 100 offset page_offset) x));
  end if;
  if a in ('create','publish','close','enroll','invoice') then
   if tenant is null then raise exception 'Institute owner required' using errcode='42501';end if;
@@ -124,7 +128,7 @@ begin
   -- Student must be actively linked to the enrolled learner, not merely a member.
   select z.* into e from st_private.test_enrollments z join public.st_memberships m on m.institute_id=z.institute_id and m.user_id=auth.uid() and m.active and m.role='student' join public.st_learner_access l on l.institute_id=z.institute_id and l.learner_id=z.learner_id and l.user_id=m.user_id and l.revoked_at is null and l.approved_at<=now() where z.series_id=target and z.learner_id=(input->>'learner')::uuid order by z.learner_id limit 1 for update of z;
   if not found or e.submitted_at is not null then raise exception 'No available attempt' using errcode='42501';end if;
-  if a='open' then return jsonb_build_object('series',s.id,'learner',e.learner_id,'title',s.title,'questions',(select jsonb_agg(jsonb_build_object('question',v->>'question','options',v->'options') order by ord) from jsonb_array_elements(s.questions) with ordinality as x(v,ord)));end if;
+  if a='open' then return jsonb_build_object('series',s.id,'institute',s.institute_id,'learner',e.learner_id,'title',s.title,'questions',(select jsonb_agg(jsonb_build_object('question',v->>'question','options',v->'options') order by ord) from jsonb_array_elements(s.questions) with ordinality as x(v,ord)));end if;
   if jsonb_typeof(input->'answers') is distinct from 'array' then raise exception 'Invalid answers' using errcode='22023';end if;
   if jsonb_array_length(input->'answers')<>jsonb_array_length(s.questions) or exists(select 1 from jsonb_array_elements(input->'answers') v where jsonb_typeof(v)<>'number' or v::text not in ('0','1','2')) then raise exception 'Invalid answers' using errcode='22023';end if;
   select count(*) into score_value from jsonb_array_elements(s.questions) with ordinality as x(v,ord) where v->'answer'=(input->'answers')->((ord-1)::integer);
