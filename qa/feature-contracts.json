@@ -786,6 +786,30 @@
         "/api/v2/venture/discovery/refresh"
       ],
       "staging": true
+    },
+    {
+      "id": "sector-research-pathways",
+      "purpose": "Cross-sector original research guides and practical learning progression, explicitly distinct from dated source evidence",
+      "roles": [
+        "visitor",
+        "student"
+      ],
+      "flow": "Search sector → choose pathway → foundation → advanced analysis → project → evidence",
+      "positive": "E-commerce aliases and non-tech pathways return a guide even with empty archive",
+      "negative": "Unknown topics disclose missing coverage and never fabricate findings",
+      "integration": "Academy, Knowledge Hub, Opportunity Radar and existing practical routes",
+      "security": "No user data collection or arbitrary upstream URL; no guaranteed commercial claims",
+      "performance": "Small static dataset; source checks explicit and bounded",
+      "files": [
+        "app/sector-pathways.jsx",
+        "lib/sector-learning.mjs"
+      ],
+      "tests": [
+        "tests/sector-learning.test.mjs",
+        "e2e/public.spec.mjs"
+      ],
+      "pages": [],
+      "apis": []
     }
   ]
 }

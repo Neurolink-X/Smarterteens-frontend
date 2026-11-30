@@ -12,3 +12,5 @@ test("research jobs run weekly, without browser hourly polling",async()=>{const 
 
 import {researchDraft} from "../lib/research-drafts.mjs";
 test("research drafts preserve source evidence and cannot claim independent approval",()=>{const row=qualifyDiscovery(source,parseDiscoveryPayload(source,rss),now)[0];const draft=researchDraft(row);assert.equal(draft.status,"draft_review_required");assert.equal(draft.evidence.url,row.url);assert.equal(draft.evidence.title,row.title);assert.equal(draft.requiredEvidence.length,4);assert.throws(()=>researchDraft({...row,url:"javascript:alert(1)"}));assert.throws(()=>researchDraft({...row,category:"unknown"}));});
+
+test("commerce policy headlines qualify under existing database category",()=>{const rows=qualifyDiscovery(source,[{title:"E-commerce policy initiative launched",link:"https://pib.gov.in/commerce",date:now.toISOString()}],now);assert.equal(rows.length,1);assert.equal(rows[0].category,"Research commercialization");});
