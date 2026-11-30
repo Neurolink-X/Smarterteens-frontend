@@ -38,11 +38,13 @@
         "app/legacy/[feature]/page.jsx",
         "next.config.mjs",
         "app/visual-art.jsx",
-        "app/marketing-poster.jsx"
+        "app/marketing-poster.jsx",
+        "lib/applied-pathways.mjs"
       ],
       "tests": [
         "e2e/public.spec.mjs",
-        "tests/legacy-migration.test.mjs"
+        "tests/legacy-migration.test.mjs",
+        "tests/applied-pathways.test.mjs"
       ],
       "pages": [
         "/",
@@ -88,7 +90,13 @@
         "lib/academy-mock.mjs",
         "app/academy/mock/page.jsx",
         "app/academy/chapters/chapter-check.jsx",
-        "lib/chapter-checks.mjs"
+        "lib/chapter-checks.mjs",
+        "app/deep-studio.jsx",
+        "lib/deep-studios.mjs",
+        "lib/studio-research.mjs",
+        "lib/applied-pathways.mjs",
+        "app/applied-pathways.jsx",
+        "app/student/learning-overview.jsx"
       ],
       "tests": [
         "tests/courses.test.mjs",
@@ -98,7 +106,9 @@
         "tests/academy-methods.test.mjs",
         "tests/academy-mock.test.mjs",
         "tests/mock-review.test.mjs",
-        "tests/chapter-checks.test.mjs"
+        "tests/chapter-checks.test.mjs",
+        "tests/deep-studios.test.mjs",
+        "tests/applied-pathways.test.mjs"
       ],
       "pages": [
         "/courses",
@@ -187,7 +197,10 @@
         "app/labs/research-lab.jsx",
         "lib/science-research-labs.mjs",
         "app/labs/future-research.jsx",
-        "lib/future-research-studio.mjs"
+        "lib/future-research-studio.mjs",
+        "app/deep-studio.jsx",
+        "lib/deep-studios.mjs",
+        "lib/studio-research.mjs"
       ],
       "tests": [
         "tests/learning.test.mjs",
@@ -198,7 +211,8 @@
         "e2e/public.spec.mjs",
         "tests/future-tech-lab.test.mjs",
         "tests/science-research-labs.test.mjs",
-        "tests/future-research-studio.test.mjs"
+        "tests/future-research-studio.test.mjs",
+        "tests/deep-studios.test.mjs"
       ],
       "pages": [
         "/labs",
@@ -339,11 +353,15 @@
       "performance": "No API calls from scenario practice",
       "files": [
         "lib/india-skills.mjs",
-        "app/india-skills/page.jsx"
+        "app/india-skills/page.jsx",
+        "app/deep-studio.jsx",
+        "lib/deep-studios.mjs",
+        "lib/studio-research.mjs"
       ],
       "tests": [
         "tests/india-skills.test.mjs",
-        "e2e/public.spec.mjs"
+        "e2e/public.spec.mjs",
+        "tests/deep-studios.test.mjs"
       ],
       "pages": [
         "/india-skills"
@@ -733,7 +751,9 @@
         "app/venture/export-academy.jsx",
         "lib/export-academy.mjs",
         "db/venture-scoped-writer.sql",
-        "lib/research-drafts.mjs"
+        "lib/research-drafts.mjs",
+        "lib/applied-pathways.mjs",
+        "app/venture/market-gap.jsx"
       ],
       "tests": [
         "tests/venture-studio.test.mjs",
@@ -743,7 +763,8 @@
         "tests/future-ventures.test.mjs",
         "tests/venture-discovery.test.mjs",
         "e2e/staging.spec.mjs",
-        "tests/export-academy.test.mjs"
+        "tests/export-academy.test.mjs",
+        "tests/applied-pathways.test.mjs"
       ],
       "pages": [
         "/venture"
