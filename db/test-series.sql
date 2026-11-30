@@ -151,7 +151,7 @@ create table st_private.institute_branding(
 );
 alter table st_private.institute_branding enable row level security;
 revoke all on st_private.institute_branding from public,anon,authenticated;
-create function st_private.brand_get(target uuid) returns jsonb language plpgsql stable security definer set search_path='' as $
+create function st_private.brand_get(target uuid) returns jsonb language plpgsql stable security definer set search_path='' as $$
 declare own boolean; t text; result jsonb;
 begin
  if not st_private.account_allowed() then raise exception 'Verified active account required' using errcode='42501';end if;
@@ -161,8 +161,8 @@ begin
  if t<>'enterprise' then return jsonb_build_object('enabled',false,'owner',own);end if;
  select jsonb_build_object('name',b.display_name,'headline',b.headline,'theme',b.theme,'logo',b.logo,'revision',b.revision) into result from st_private.institute_branding b where b.institute_id=target;
  return jsonb_build_object('enabled',true,'owner',own,'brand',result);
-end $;
-create function st_private.brand_save(input jsonb) returns jsonb language plpgsql security definer set search_path='' as $
+end $$;
+create function st_private.brand_save(input jsonb) returns jsonb language plpgsql security definer set search_path='' as $$
 declare tenant uuid; ver integer; n text; h text; th text; l text; raw bytea;
 begin
  if not st_private.account_allowed() then raise exception 'Verified active account required' using errcode='42501';end if;
@@ -172,16 +172,16 @@ begin
  n:=btrim(input->>'name');h:=btrim(input->>'headline');th:=input->>'theme';l:=input->>'logo';ver:=(input->>'revision')::integer;
  if n is null or length(n) not between 2 and 80 or h is null or length(h)>120 or th is null or th not in ('forest','indigo','ocean','plum') or l is null or length(l)>42000 or ver is null or ver<0 or ver>=2147483647 then raise exception 'Invalid branding' using errcode='22023';end if;
  if l<>'' then
-  if l !~ '^data:image/webp;base64,[A-Za-z0-9+/]+={0,2} then raise exception 'Invalid logo' using errcode='22023';end if;
+  if l !~ '^data:image/webp;base64,[A-Za-z0-9+/]+={0,2}$' then raise exception 'Invalid logo' using errcode='22023';end if;
   raw:=decode(substr(l,24),'base64');
   if octet_length(raw)<20 or octet_length(raw)>31500 or substring(raw from 1 for 4)<>convert_to('RIFF','UTF8') or substring(raw from 9 for 4)<>convert_to('WEBP','UTF8') then raise exception 'Invalid WebP logo' using errcode='22023';end if;
  end if;
  if ver<>coalesce((select revision from st_private.institute_branding where institute_id=tenant),0) then raise exception 'Stale brand revision' using errcode='23505';end if;
  insert into st_private.institute_branding values(tenant,n,h,th,l,ver+1,now()) on conflict(institute_id) do update set display_name=excluded.display_name,headline=excluded.headline,theme=excluded.theme,logo=excluded.logo,revision=excluded.revision,updated_at=now();
  return st_private.brand_get(tenant);
-end $;
-create function public.st_brand_get(target uuid) returns jsonb language sql stable security invoker set search_path='' as $select st_private.brand_get(target)$;
-create function public.st_brand_save(input jsonb) returns jsonb language sql security invoker set search_path='' as $select st_private.brand_save(input)$;
+end $$;
+create function public.st_brand_get(target uuid) returns jsonb language sql stable security invoker set search_path='' as $$select st_private.brand_get(target)$$;
+create function public.st_brand_save(input jsonb) returns jsonb language sql security invoker set search_path='' as $$select st_private.brand_save(input)$$;
 revoke all on function st_private.brand_get(uuid),st_private.brand_save(jsonb),public.st_brand_get(uuid),public.st_brand_save(jsonb) from public,anon,authenticated;
 grant execute on function st_private.brand_get(uuid),st_private.brand_save(jsonb),public.st_brand_get(uuid),public.st_brand_save(jsonb) to authenticated;
 

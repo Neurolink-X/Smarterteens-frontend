@@ -6,3 +6,6 @@ test("opening and invoicing require both series and learner IDs",()=>{assert.thr
 
 import {brandInput} from "../lib/institute-brand.mjs";
 test("enterprise has no fixed series cap; branding rejects unsupported formats",()=>{assert.equal(tiers.find(t=>t.id==="enterprise").limit,null);const x={name:"Example School",headline:"Learn together",theme:"forest",logo:"",revision:0};assert.equal(brandInput(x).name,x.name);assert.throws(()=>brandInput({...x,logo:"https://other.example/logo.png"}),RangeError);assert.throws(()=>brandInput({...x,theme:"url(evil)"}),RangeError);});
+
+import {readFileSync} from "node:fs";
+test("SQL migration function delimiters and logo regex are intact",()=>{const sql=readFileSync(new URL("../db/test-series.sql",import.meta.url),"utf8");assert.equal((sql.match(/\$\$/g)||[]).length,12);assert.doesNotMatch(sql,/ as \$(?!\$)|end \$;/);assert.ok(sql.includes("={0,2}$' then raise exception 'Invalid logo'"));});
