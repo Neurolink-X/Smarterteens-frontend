@@ -88,7 +88,9 @@
         "lib/academy-mock.mjs",
         "app/academy/mock/page.jsx",
         "app/academy/chapters/chapter-check.jsx",
-        "lib/chapter-checks.mjs"
+        "lib/chapter-checks.mjs",
+        "app/deep-studio.jsx",
+        "lib/deep-studios.mjs"
       ],
       "tests": [
         "tests/courses.test.mjs",
@@ -98,7 +100,8 @@
         "tests/academy-methods.test.mjs",
         "tests/academy-mock.test.mjs",
         "tests/mock-review.test.mjs",
-        "tests/chapter-checks.test.mjs"
+        "tests/chapter-checks.test.mjs",
+        "tests/deep-studios.test.mjs"
       ],
       "pages": [
         "/courses",
@@ -187,7 +190,9 @@
         "app/labs/research-lab.jsx",
         "lib/science-research-labs.mjs",
         "app/labs/future-research.jsx",
-        "lib/future-research-studio.mjs"
+        "lib/future-research-studio.mjs",
+        "app/deep-studio.jsx",
+        "lib/deep-studios.mjs"
       ],
       "tests": [
         "tests/learning.test.mjs",
@@ -198,7 +203,8 @@
         "e2e/public.spec.mjs",
         "tests/future-tech-lab.test.mjs",
         "tests/science-research-labs.test.mjs",
-        "tests/future-research-studio.test.mjs"
+        "tests/future-research-studio.test.mjs",
+        "tests/deep-studios.test.mjs"
       ],
       "pages": [
         "/labs",
@@ -339,11 +345,14 @@
       "performance": "No API calls from scenario practice",
       "files": [
         "lib/india-skills.mjs",
-        "app/india-skills/page.jsx"
+        "app/india-skills/page.jsx",
+        "app/deep-studio.jsx",
+        "lib/deep-studios.mjs"
       ],
       "tests": [
         "tests/india-skills.test.mjs",
-        "e2e/public.spec.mjs"
+        "e2e/public.spec.mjs",
+        "tests/deep-studios.test.mjs"
       ],
       "pages": [
         "/india-skills"
