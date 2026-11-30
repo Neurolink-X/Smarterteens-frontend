@@ -7,3 +7,6 @@
 - Cloud experiment snapshot uses existing invite-only learning account, RLS, explicit consent, revision conflict check and deletion. Apply additive SQL only after CI and verify cross-account denial. No production migration performed in this commit.
 
 - Daily cron checks for a due weekly refresh, retries after failed or missing runs, and skips unnecessary ingestion within 6.5 days of a successful run. The schedule remains pending deployment and live verification.
+
+- Expanded the nine sectors with 36 distinct original mini-lessons, 36 formative checks, worked examples and assignments. These supplement—not replace—full specialist curriculum. Browser labels explicitly identify course and sliders; existing failing checks remain in the suite.
+- Eight future research models now show input-dependent output diagrams. No claims of a real-world engineering simulator or physical-device testing.

@@ -212,7 +212,8 @@
         "app/deep-studio.jsx",
         "lib/deep-studios.mjs",
         "lib/studio-research.mjs",
-        "app/labs/model-diagram.tsx"
+        "app/labs/model-diagram.tsx",
+        "app/labs/future-diagram.jsx"
       ],
       "tests": [
         "tests/learning.test.mjs",
@@ -814,12 +815,15 @@
         "app/sector-pathways.jsx",
         "lib/sector-learning.mjs",
         "lib/sector-competency.mjs",
-        "app/sector-competency.jsx"
+        "app/sector-competency.jsx",
+        "app/sector-lessons.jsx",
+        "lib/sector-curriculum.mjs"
       ],
       "tests": [
         "tests/sector-learning.test.mjs",
         "e2e/public.spec.mjs",
-        "tests/sector-competency.test.mjs"
+        "tests/sector-competency.test.mjs",
+        "tests/sector-curriculum.test.mjs"
       ],
       "pages": [],
       "apis": []

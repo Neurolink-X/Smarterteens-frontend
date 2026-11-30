@@ -388,3 +388,5 @@ h1,h2,h3,h4{font-family:var(--type-heading);font-weight:650;letter-spacing:-.025
 .model-diagram{display:block;width:100%;max-width:460px;margin:12px auto;color:#163c39;background:#f4f9f7;border:1px solid #d4e3dd;border-radius:12px}
 .research-papers article{border-top:1px solid #d4e3dd;padding-block:12px}.research-papers h3{font-size:1rem}
 .sector-competency{display:grid;gap:10px}.sector-competency details{border:1px solid #d4e3dd;border-radius:12px;padding:12px}.sector-competency summary{cursor:pointer;font-weight:650}
+
+.sector-lesson{padding-block:10px}.sector-lesson h4{font-size:1.15rem;margin:10px 0}.sector-lesson fieldset{margin-block:10px}.future-visual{margin:12px 0}.future-visual figcaption{font-size:.8rem;color:var(--muted)}
