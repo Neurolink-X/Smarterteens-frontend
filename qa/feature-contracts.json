@@ -709,13 +709,16 @@
         "app/venture/opportunity-lab.jsx",
         "lib/venture-intelligence.mjs",
         "app/venture/intelligence.jsx",
-        "app/api/v2/venture/intelligence/route.ts"
+        "app/api/v2/venture/intelligence/route.ts",
+        "lib/future-ventures.mjs",
+        "app/venture/future-opportunities.jsx"
       ],
       "tests": [
         "tests/venture-studio.test.mjs",
         "e2e/public.spec.mjs",
         "tests/opportunity-lab.test.mjs",
-        "tests/venture-intelligence.test.mjs"
+        "tests/venture-intelligence.test.mjs",
+        "tests/future-ventures.test.mjs"
       ],
       "pages": [
         "/venture"
