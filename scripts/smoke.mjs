@@ -33,3 +33,7 @@ assert.equal((await post("/api/v2/learning/mentor",{course:"money",lesson:"cost"
 
 assert.equal((await fetch(base+"/api/v2/test-series")).status,401);
 assert.equal((await post("/api/v2/test-series",{action:"create"})).status,403);
+
+const paper=await post("/api/v2/coaching/paper",{courses:["math"],count:3});assert.equal(paper.status,200);assert.equal((await paper.json()).questions.length,3);assert.equal((await post("/api/v2/coaching/paper",{courses:["fake"],count:3})).status,400);
+
+assert.equal((await fetch(base+"/api/v2/coaching/import",{method:"POST",headers:{"Content-Type":"application/pdf","Origin":base,"X-ST-Paper-Consent":"yes"},body:"%PDF-1.4 example"})).status,401);

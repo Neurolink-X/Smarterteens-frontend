@@ -1,0 +1,2 @@
+# Opportunity Radar recheck
+Fixed malformed PostgreSQL function delimiter, atomic refresh with transaction-scoped lock and separate last-success timestamp, rejects future-dated items, search/pagination and archive reload. A failed source refresh does not falsely advance successful freshness. New regression fixtures cover replay, outage, and denied ordinary-user RPC. Official NSF RSS endpoints match NSF directory; other production feeds, migration and server secrets remain unverified/unactivated. No deployment initiated.
