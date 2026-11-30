@@ -2,7 +2,7 @@ import {getUser,requestDb,reply,handleError,ApiError} from "../../../../lib/pilo
 import {tables,validateRecord,sameOrigin} from "../../../../lib/workspace.mjs";
 import {record} from "../../../../lib/server/api-contract";
 import {readSmallJson} from "../../../../lib/http.mjs";
-import {visibleKinds,selectMembership} from "../../../../lib/coaching-roles.mjs";
+import {visibleKinds,selectMembership,portalPage} from "../../../../lib/coaching-roles.mjs";
 import {id as validId} from "../../../../lib/server/tenant";
 export const runtime="nodejs";
 type Kind=keyof typeof tables;
@@ -19,12 +19,18 @@ export async function GET(req:Request):Promise<Response>{
  const membership=selectMembership(memberships,id,instituteId);
  if(!membership)throw new ApiError(403,"No active membership in this institute");
  const kinds=visibleKinds(membership.role) as readonly Kind[];
+ const params=new URL(req.url).searchParams;
+ const page=portalPage(params.get("kind"),params.get("offset"),kinds);
+ if(page){const scoped=new URLSearchParams({select:"*",institute_id:"eq."+instituteId,order:"created_at.desc,id.desc",limit:"101",offset:String(page.offset)});
+ const rows=await requestDb("/rest/v1/"+tables[page.kind as Kind]+"?"+scoped,{token});
+ return reply({kind:page.kind,records:rows.slice(0,100),next:rows.length>100&&page.offset<9900?page.offset+100:null});}
+
  const entries=await Promise.all(kinds.map(async kind=>{
  const scoped=new URLSearchParams({select:"*",institute_id:"eq."+instituteId,order:"created_at.desc,id.desc",limit:"101"});
  const rows=await requestDb("/rest/v1/"+tables[kind]+"?"+scoped,{token});
  return [kind,rows] as const;
  }));
- return reply({memberships:choices,institute:choices.find(m=>m.institute_id===instituteId),records:Object.fromEntries(entries.map(([kind,rows])=>[kind,rows.slice(0,100)])),hasMore:entries.some(([,rows])=>rows.length>100)});
+ return reply({memberships:choices,institute:choices.find(m=>m.institute_id===instituteId),records:Object.fromEntries(entries.map(([kind,rows])=>[kind,rows.slice(0,100)])),hasMore:entries.some(([,rows])=>rows.length>100),nextByKind:Object.fromEntries(entries.map(([kind,rows])=>[kind,rows.length>100?100:null]))});
  }catch(e){return handleError(e);}
 }
 

@@ -1,0 +1,5 @@
+import Link from "next/link";
+import {knowledge} from "../../lib/knowledge-hub.mjs";
+import KnowledgeSearch from "./search";
+export const metadata={title:"Global Knowledge Hub | SmarterTeens"};
+export default function Knowledge(){return <section className="section v3-section"><div className="catalog-intro"><p className="eyebrow">GLOBAL KNOWLEDGE HUB</p><h1>Learn from evidence.</h1><p>Original learning notes linked to authoritative references. Source links checked on the listed date; not independent educator certification. Read the original before citing a claim.</p><Link href="/mentor">Get guided learning →</Link></div><KnowledgeSearch initial={knowledge}/></section>;}

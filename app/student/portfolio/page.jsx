@@ -1,0 +1,16 @@
+"use client";
+import {useEffect,useState} from "react";
+import Link from "next/link";
+import {courses} from "../../../lib/courses.mjs";
+import {courseMeta} from "../../../lib/curriculum.mjs";
+import {evidenceFields,normalizePortfolio,saveEvidence} from "../../../lib/project-portfolio.mjs";
+const key="st-project-portfolio-v1",empty=()=>Object.fromEntries(evidenceFields.map(k=>[k,""]));
+const labels={goal:"Goal and prediction",method:"Method and materials",result:"Observed result or artifact description",reflection:"What would you improve?"};
+export default function Portfolio(){const [entries,E]=useState([]),[course,C]=useState(courses[0].id),[draft,D]=useState(empty),[ready,R]=useState(false),[notice,N]=useState("");
+ useEffect(()=>{try{E(normalizePortfolio(JSON.parse(localStorage.getItem(key)||"[]")));}catch{N("Device storage unavailable.");}finally{R(true);}},[]);
+ function persist(next){E(next);try{localStorage.setItem(key,JSON.stringify(next));N("Saved on this device.");}catch{N("Device storage unavailable. Evidence is available in this session only.");}}
+ function choose(id){C(id);const found=entries.find(x=>x.course===id);D(found?Object.fromEntries(evidenceFields.map(k=>[k,found[k]])):empty());N("");}
+ function save(e){e.preventDefault();try{let latest=entries;try{latest=normalizePortfolio(JSON.parse(localStorage.getItem(key)||"[]"));}catch{}persist(saveEvidence(latest,{course,...draft}));}catch(e){N(e.message);}}
+ function remove(){if(!window.confirm("Remove this project's saved evidence?"))return;let latest=entries;try{latest=normalizePortfolio(JSON.parse(localStorage.getItem(key)||"[]"));}catch{}persist(latest.filter(x=>x.course!==course));D(empty());}
+ const meta=courseMeta[course];
+ return <section className="section v3-section"><div className="catalog-intro"><p className="eyebrow">PROJECT PORTFOLIO</p><h1>Show what you can build.</h1><p>Document work you actually attempted. Self-reported practice evidence, not teacher-verified mastery or certification. Do not enter names, contacts, credentials or private information; shared devices are not private.</p><Link href="/missions">Find project briefs →</Link></div><form className="lab" onSubmit={save}><label className="field">Project<select value={course} onChange={e=>choose(e.target.value)}>{courses.map(c=><option key={c.id} value={c.id}>{courseMeta[c.id][3]}</option>)}</select></label><p>{meta[4]}</p>{evidenceFields.map(k=><label className="field" key={k}>{labels[k]}<textarea required minLength={3} maxLength={500} rows={3} value={draft[k]} onChange={e=>D(x=>({...x,[k]:e.target.value}))}/></label>)}<div className="actions"><button disabled={!ready}>Save project evidence</button><button type="button" className="secondary" disabled={!entries.some(x=>x.course===course)} onClick={remove}>Remove saved project</button></div><p role="status">{notice}</p></form><article className="lab"><h2>Saved projects ({entries.length})</h2>{entries.map(x=><article className="lesson-example" key={x.course}><h3>{courseMeta[x.course][3]}</h3>{evidenceFields.map(k=><p key={k}><strong>{labels[k]}:</strong> {x[k]}</p>)}</article>)}<button className="secondary" disabled={!entries.length} onClick={()=>window.print()}>Print portfolio</button></article></section>;}

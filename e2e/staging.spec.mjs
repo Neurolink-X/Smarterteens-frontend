@@ -67,6 +67,7 @@ test("assigned member dashboards, direct RLS, revoked and cross-tenant access",a
  const choices=await page.request.get(base+"/api/v2/portal");expect(choices.status()).toBe(200);
  const list=(await choices.json()).memberships;expect(list.map(x=>x.institute_id)).toEqual(label==="REVOKED"?[]:[tenant]);
  expect((await page.request.get(base+"/api/v2/portal?institute="+foreign)).status()).toBe(403);
+ expect((await page.request.get(base+"/api/v2/portal?institute="+foreign+"&kind=learner&offset=100")).status()).toBe(403);
  const r=await page.request.get(base+"/api/v2/portal?institute="+tenant);
  if(label==="REVOKED"){expect(r.status()).toBe(403);await expect(page.getByText("No active memberships.",{exact:false})).toBeVisible();}
  else{expect(r.status()).toBe(200);const d=await r.json();expect(Object.keys(d.records).sort()).toEqual([...kinds].sort());expect(d.records.learner.map(x=>x.code).filter(x=>codes.includes(x)).sort()).toEqual([...codes].sort());expect(d.records.learner.some(x=>x.code==="QA-FOREIGN")).toBe(false);if(!codes.includes("QA-UNASSIGNED"))expect(d.records.learner.some(x=>x.code==="QA-UNASSIGNED")).toBe(false);await page.getByRole("button",{name:"Open institute"}).click();await expect(page.getByRole("heading",{name:"Learner codes"})).toBeVisible();}

@@ -554,6 +554,47 @@
         "/labs/practical"
       ],
       "apis": []
+    },
+    {
+      "id": "knowledge-mentor-portfolio",
+      "purpose": "Source-linked knowledge, bounded guided learning and self-reported project evidence",
+      "roles": [
+        "visitor",
+        "student",
+        "teacher",
+        "parent"
+      ],
+      "flow": "Search source → course → guided lesson → local project evidence",
+      "positive": "Valid filtered notes and guided lesson; evidence saved locally",
+      "negative": "Invalid search/mode rejected; invalid project evidence rejected",
+      "integration": "Home, existing courses, student journey and missions",
+      "security": "No model provider, no personal data sent, no public project uploads",
+      "performance": "Bounded static catalog; explicit requests only; no new dependency",
+      "files": [
+        "lib/knowledge-hub.mjs",
+        "lib/guided-mentor.mjs",
+        "lib/project-portfolio.mjs",
+        "app/knowledge/page.jsx",
+        "app/knowledge/search.jsx",
+        "app/mentor/page.jsx",
+        "app/student/portfolio/page.jsx",
+        "app/api/v2/learning/knowledge/route.ts",
+        "app/api/v2/learning/mentor/route.ts"
+      ],
+      "tests": [
+        "tests/knowledge-portfolio.test.mjs",
+        "e2e/public.spec.mjs",
+        "scripts/smoke.mjs"
+      ],
+      "pages": [
+        "/knowledge",
+        "/mentor",
+        "/student/portfolio"
+      ],
+      "apis": [
+        "/api/v2/learning/knowledge",
+        "/api/v2/learning/mentor"
+      ]
     }
   ]
 }
