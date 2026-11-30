@@ -662,6 +662,32 @@
         "/api/v2/coaching/import"
       ],
       "staging": true
+    },
+    {
+      "id": "global-skills",
+      "purpose": "Original progressive practical skill pathways inspired by public international learning frameworks and Indian contexts",
+      "roles": [
+        "visitor",
+        "student"
+      ],
+      "flow": "Choose skill → concept and example → independent project self-review and check → unlock next level",
+      "positive": "Valid check and project reflection record local completion; next level unlocks",
+      "negative": "Wrong answer, skipped prerequisite or invalid state cannot unlock",
+      "integration": "Home, Future World, India Skills, missions, course foundations and portfolio",
+      "security": "Browser local nonpersonal practice only; no credential or verified professional claim",
+      "performance": "Only one active lesson; no additional dependency or network request for checks",
+      "files": [
+        "lib/global-skills.mjs",
+        "app/skills/page.jsx"
+      ],
+      "tests": [
+        "tests/global-skills.test.mjs",
+        "e2e/public.spec.mjs"
+      ],
+      "pages": [
+        "/skills"
+      ],
+      "apis": []
     }
   ]
 }
