@@ -110,7 +110,9 @@
         "app/student/learning-overview.jsx",
         "lib/course-advancement.mjs",
         "lib/competency.mjs",
-        "app/academy/competency/page.jsx"
+        "app/academy/competency/page.jsx",
+        "lib/applied-competency.mjs",
+        "app/academy/competency/applied-task.jsx"
       ],
       "tests": [
         "tests/courses.test.mjs",
@@ -124,7 +126,8 @@
         "tests/deep-studios.test.mjs",
         "tests/applied-pathways.test.mjs",
         "tests/course-advancement.test.mjs",
-        "tests/competency.test.mjs"
+        "tests/competency.test.mjs",
+        "tests/applied-competency.test.mjs"
       ],
       "pages": [
         "/courses",
