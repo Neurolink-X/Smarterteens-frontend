@@ -5,3 +5,5 @@
 - Qualified reviewer checklist: named reviewer, credentials, domain, exact content version, worked examples, assumptions, answer key, safety, copyright, accessibility, localization, correction and review date. Do not self-approve generated material.
 - Device acceptance: physical low-end Android Chrome and Samsung Internet, iOS Safari installed and browser mode, Windows Edge/Chrome and macOS Safari; test menu icon focus, installation/uninstall, 320px viewport, slow network, keyboard, local recovery, authenticated cloud isolation and conflict. Record device/OS/browser/version, evidence and tester; browser emulation is not physical testing.
 - Cloud experiment snapshot uses existing invite-only learning account, RLS, explicit consent, revision conflict check and deletion. Apply additive SQL only after CI and verify cross-account denial. No production migration performed in this commit.
+
+- Daily cron checks for a due weekly refresh, retries after failed or missing runs, and skips unnecessary ingestion within 6.5 days of a successful run. The schedule remains pending deployment and live verification.
