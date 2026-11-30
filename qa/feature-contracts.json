@@ -704,11 +704,14 @@
       "performance": "Local calculations and selected module only",
       "files": [
         "app/venture/page.jsx",
-        "lib/venture-studio.mjs"
+        "lib/venture-studio.mjs",
+        "lib/opportunity-lab.mjs",
+        "app/venture/opportunity-lab.jsx"
       ],
       "tests": [
         "tests/venture-studio.test.mjs",
-        "e2e/public.spec.mjs"
+        "e2e/public.spec.mjs",
+        "tests/opportunity-lab.test.mjs"
       ],
       "pages": [
         "/venture"
