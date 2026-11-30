@@ -185,7 +185,9 @@
         "app/future/tech-lab.jsx",
         "lib/future-tech-lab.mjs",
         "app/labs/research-lab.jsx",
-        "lib/science-research-labs.mjs"
+        "lib/science-research-labs.mjs",
+        "app/labs/future-research.jsx",
+        "lib/future-research-studio.mjs"
       ],
       "tests": [
         "tests/learning.test.mjs",
@@ -195,7 +197,8 @@
         "scripts/smoke.mjs",
         "e2e/public.spec.mjs",
         "tests/future-tech-lab.test.mjs",
-        "tests/science-research-labs.test.mjs"
+        "tests/science-research-labs.test.mjs",
+        "tests/future-research-studio.test.mjs"
       ],
       "pages": [
         "/labs",
@@ -709,7 +712,7 @@
       "positive": "Progress persists, source filter works, economic outputs update",
       "negative": "Invalid assumptions rejected; no guaranteed opportunity or certification",
       "integration": "Skills studio, home, course money and official research links",
-      "security": "Public primary-source research metadata only; read-only public RLS, secret-protected daily ingestion, no student data or transactions.",
+      "security": "Public primary-source research metadata only; read-only public RLS, secret-protected weekly ingestion, no student data or transactions.",
       "performance": "Local calculations and selected module only",
       "files": [
         "app/venture/page.jsx",

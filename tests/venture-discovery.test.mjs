@@ -7,3 +7,5 @@ test("cron authorization fails closed and source errors retain independent succe
 test("future-dated records cannot hide behind clock tolerance",()=>{assert.equal(qualifyDiscovery(source,[{title:"AI research funding",link:"https://pib.gov.in/example",date:"2026-11-30T12:01:00Z"}],now).length,0);});
 
 test("archive migration explicitly reloads PostgREST schema after RPC creation",async()=>{const {readFile}=await import("node:fs/promises");const sql=await readFile(new URL("../db/venture-discovery.sql",import.meta.url),"utf8");assert.ok(sql.includes("notify pgrst, 'reload schema';"));});
+
+test("research jobs run weekly, without browser hourly polling",async()=>{const {readFile}=await import("node:fs/promises");const config=JSON.parse(await readFile(new URL("../vercel.json",import.meta.url),"utf8"));assert.equal(config.crons.find(x=>x.path.endsWith("/refresh")).schedule,"0 3 * * 1");const ui=await readFile(new URL("../app/venture/intelligence.jsx",import.meta.url),"utf8");assert.ok(!ui.includes("setInterval("));const api=await readFile(new URL("../app/api/v2/venture/intelligence/route.ts",import.meta.url),"utf8");assert.ok(api.includes("revalidate:604800"));});
