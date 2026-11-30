@@ -1,0 +1,2 @@
+# Chapter formative checks and research simulations
+38 original formative questions for the previously method-free topic groups, with Hindi prompts and explanations; language-independent numeric or bilingual options. All 54 existing thematic groups now have a method or formative check, not complete curriculum coverage. Three virtual science models for optics, first-order kinetics and Mendelian probabilities. Local processing and progress, no credentials or network. No professional educator review yet. Unit/browser tests added. No deployment.

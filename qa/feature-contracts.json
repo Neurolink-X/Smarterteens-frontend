@@ -86,7 +86,9 @@
         "lib/academy-chapters.mjs",
         "app/academy/chapters/page.jsx",
         "lib/academy-mock.mjs",
-        "app/academy/mock/page.jsx"
+        "app/academy/mock/page.jsx",
+        "app/academy/chapters/chapter-check.jsx",
+        "lib/chapter-checks.mjs"
       ],
       "tests": [
         "tests/courses.test.mjs",
@@ -95,7 +97,8 @@
         "e2e/public.spec.mjs",
         "tests/academy-methods.test.mjs",
         "tests/academy-mock.test.mjs",
-        "tests/mock-review.test.mjs"
+        "tests/mock-review.test.mjs",
+        "tests/chapter-checks.test.mjs"
       ],
       "pages": [
         "/courses",
@@ -180,7 +183,9 @@
         "lib/mobility.mjs",
         "lib/future-world.mjs",
         "app/future/tech-lab.jsx",
-        "lib/future-tech-lab.mjs"
+        "lib/future-tech-lab.mjs",
+        "app/labs/research-lab.jsx",
+        "lib/science-research-labs.mjs"
       ],
       "tests": [
         "tests/learning.test.mjs",
@@ -189,7 +194,8 @@
         "tests/future-world.test.mjs",
         "scripts/smoke.mjs",
         "e2e/public.spec.mjs",
-        "tests/future-tech-lab.test.mjs"
+        "tests/future-tech-lab.test.mjs",
+        "tests/science-research-labs.test.mjs"
       ],
       "pages": [
         "/labs",
@@ -678,11 +684,14 @@
       "performance": "Only one active lesson; no additional dependency or network request for checks",
       "files": [
         "lib/global-skills.mjs",
-        "app/skills/page.jsx"
+        "app/skills/page.jsx",
+        "app/skills/project-lab.jsx",
+        "lib/skill-projects.mjs"
       ],
       "tests": [
         "tests/global-skills.test.mjs",
-        "e2e/public.spec.mjs"
+        "e2e/public.spec.mjs",
+        "tests/skill-projects.test.mjs"
       ],
       "pages": [
         "/skills"
@@ -717,7 +726,9 @@
         "lib/server/venture-discovery-store.mjs",
         "app/api/v2/venture/discovery/route.ts",
         "app/api/v2/venture/discovery/refresh/route.ts",
-        "db/venture-discovery.sql"
+        "db/venture-discovery.sql",
+        "app/venture/export-academy.jsx",
+        "lib/export-academy.mjs"
       ],
       "tests": [
         "tests/venture-studio.test.mjs",
@@ -726,7 +737,8 @@
         "tests/venture-intelligence.test.mjs",
         "tests/future-ventures.test.mjs",
         "tests/venture-discovery.test.mjs",
-        "e2e/staging.spec.mjs"
+        "e2e/staging.spec.mjs",
+        "tests/export-academy.test.mjs"
       ],
       "pages": [
         "/venture"

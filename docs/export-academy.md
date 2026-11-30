@@ -1,0 +1,4 @@
+# Export and Global Trade Academy
+12 bilingual core lessons, five clearly fictional cases, local quote/stress calculator, six-point readiness checklist, 16 official source links. Dated 30 November 2026; RBI and DGFT recent rules referenced, not qualified legal advice. No external calls, dependencies, payments, learner data collection or deployment added. Case exercises remain English except titles; full bilingual case bodies and real documented export case studies pending. Existing opportunity radar is linked but not comprehensive export regulatory monitoring. No claim of live freight, FX, demand or buyer verification. Check every shipment with qualified professionals.
+
+Added three APEDA/PIB documented shipment milestones: Mithila makhana to Australia, value-added millet to New Zealand and Salem sago to Canada. Actual margin and repeat orders unknown. Bilingual fact and learning prompt; source and limitations included.
