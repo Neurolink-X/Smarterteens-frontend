@@ -810,6 +810,31 @@
       ],
       "pages": [],
       "apis": []
+    },
+    {
+      "id": "personal-study-resources",
+      "purpose": "Personal goal-based retrieval practice, bounded local spaced reviews, and curated external study collections",
+      "roles": [
+        "visitor",
+        "student"
+      ],
+      "flow": "Choose goal and time → read concept → answer → feedback and due date → revisit or apply in project",
+      "positive": "Valid answer creates dated review; due concepts come before new ones; resources resolve to known URLs",
+      "negative": "Reject repeated early review, invalid lesson or dates; malformed storage normalized; no mastery claim",
+      "integration": "My Learning, Knowledge Hub, Academy and existing course IDs",
+      "security": "Local records only, no personal identity or new API writes",
+      "performance": "Bounded by existing course lessons; no new dependency or polling",
+      "files": [
+        "lib/personal-learning.mjs",
+        "app/student/personal-study.jsx",
+        "app/learning-resources.jsx"
+      ],
+      "tests": [
+        "tests/personal-learning.test.mjs",
+        "e2e/public.spec.mjs"
+      ],
+      "pages": [],
+      "apis": []
     }
   ]
 }

@@ -10,3 +10,5 @@ test("portfolio validates, trims, deduplicates and rejects unknown projects",()=
 test("multi-word knowledge search ignores spacing and supports example terms",()=>{assert.equal(knowledgeSearch("Technology","  HTML   labels ").length,1);assert.equal(knowledgeSearch("Engineering","virtual circuit").length,1);});
 
 test("commerce and non-technology notes are discoverable with linked foundations",()=>{assert.equal(knowledgeSearch("Commerce","contribution margin")[0].id,"commerce-unit-economics");assert.equal(knowledgeSearch("Business","cash flow")[0].id,"cash-forecast");assert.ok(knowledgeSearch("Research","controlled").length);});
+
+test("knowledge commerce aliases, learning skills, and guided steps work",()=>{assert.ok(knowledgeSearch("","e-commerce").some(k=>k.id==="commerce-unit-economics"));assert.ok(knowledgeSearch("Learning skills","recall").length);const r=mentorResponse("money","cost","concept");assert.ok(r.steps.length>=3&&r.example);assert.ok(mentorResponse("money","cost","hint").question);});
