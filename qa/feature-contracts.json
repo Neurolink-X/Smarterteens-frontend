@@ -90,7 +90,8 @@
         "app/academy/chapters/chapter-check.jsx",
         "lib/chapter-checks.mjs",
         "app/deep-studio.jsx",
-        "lib/deep-studios.mjs"
+        "lib/deep-studios.mjs",
+        "lib/studio-research.mjs"
       ],
       "tests": [
         "tests/courses.test.mjs",
@@ -192,7 +193,8 @@
         "app/labs/future-research.jsx",
         "lib/future-research-studio.mjs",
         "app/deep-studio.jsx",
-        "lib/deep-studios.mjs"
+        "lib/deep-studios.mjs",
+        "lib/studio-research.mjs"
       ],
       "tests": [
         "tests/learning.test.mjs",
@@ -347,7 +349,8 @@
         "lib/india-skills.mjs",
         "app/india-skills/page.jsx",
         "app/deep-studio.jsx",
-        "lib/deep-studios.mjs"
+        "lib/deep-studios.mjs",
+        "lib/studio-research.mjs"
       ],
       "tests": [
         "tests/india-skills.test.mjs",
