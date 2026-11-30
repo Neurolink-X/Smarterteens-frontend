@@ -47,7 +47,7 @@ begin
  end if;
  if a='analytics' then
   if tenant is null then raise exception 'Institute owner required' using errcode='42501';end if;
-  return jsonb_build_object('series',(select coalesce(jsonb_agg(to_jsonb(x) order by x.created_at desc),'[]'::jsonb) from (select s.id,s.title,s.status,s.created_at,jsonb_array_length(s.questions) question_count,count(z.learner_id)::integer enrolled,count(z.submitted_at)::integer submitted,round(avg(z.score)*100/jsonb_array_length(s.questions),1) average_percent,min(z.score) lowest_score,max(z.score) highest_score from st_private.test_series s left join st_private.test_enrollments z on z.series_id=s.id and z.institute_id=s.institute_id where s.institute_id=tenant group by s.id order by s.created_at desc limit 100) x));
+  return jsonb_build_object('series',(select coalesce(jsonb_agg(to_jsonb(x) order by x.created_at desc),'[]'::jsonb) from (select ts.id,ts.title,ts.status,ts.created_at,jsonb_array_length(ts.questions) question_count,count(z.learner_id)::integer enrolled,count(z.submitted_at)::integer submitted,round(avg(z.score)*100/jsonb_array_length(ts.questions),1) average_percent,min(z.score) lowest_score,max(z.score) highest_score from st_private.test_series ts left join st_private.test_enrollments z on z.series_id=ts.id and z.institute_id=ts.institute_id where ts.institute_id=tenant group by ts.id order by ts.created_at desc limit 100) x));
  end if;
  if a in ('create','publish','close','enroll','invoice') then
   if tenant is null then raise exception 'Institute owner required' using errcode='42501';end if;
