@@ -52,8 +52,8 @@ test("financial intelligence predictions and calculations work without API reque
  let calls=0;page.on("request",r=>{if(new URL(r.url()).pathname.startsWith("/api/"))calls++;});
  const budget=page.locator("#budget");
  await expect(budget.getByText("₹1,000.00",{exact:true})).toBeVisible();
- await budget.getByRole("radio").nth(1).check();await budget.getByRole("button",{name:"Check prediction"}).click();await expect(budget.getByRole("status")).toContainText("Try again");
- await budget.getByRole("radio").nth(0).check();await budget.getByRole("button",{name:"Check prediction"}).click();await expect(budget.getByRole("status")).toContainText("Correct");
+ await budget.getByRole("radio").nth(1).check();await budget.getByRole("button",{name:"Check prediction"}).click();await expect(budget.locator("form").getByRole("status")).toContainText("Try again");
+ await budget.getByRole("radio").nth(0).check();await budget.getByRole("button",{name:"Check prediction"}).click();await expect(budget.locator("form").getByRole("status")).toContainText("Correct");
  const income=budget.getByRole("slider").first();await income.focus();await income.press("Home");
  await expect(budget.getByText("₹9,000.00",{exact:true})).toBeVisible();
  await budget.getByRole("button",{name:"Reset budget"}).click();await expect(budget.getByText("₹1,000.00",{exact:true})).toBeVisible();
