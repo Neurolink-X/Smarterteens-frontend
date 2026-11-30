@@ -263,3 +263,24 @@ table td,table th{padding:10px;text-align:start;border-bottom:1px solid var(--li
 @media(max-width:360px){.toolkit-grid,.path-grid{grid-template-columns:minmax(0,1fr)}.workbench-card{padding:9px}.site-header .brand{font-size:1.1rem}.header-inner{gap:6px}.menu-toggle{padding-inline:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.course-card,.path-step,.toolkit-card{transition:none;transform:none}}
 @media print{.site-header,.site-footer,.hero-workbench,.home-metrics{display:none!important}.section,.v3-section,.lab{padding:8px;border:0;box-shadow:none}.split,.grid,.course-grid,.learning-layout{display:block}.lab{break-inside:auto}}
+
+/* Local educational illustration system. Motion is short, finite, and optional. */
+.course-art{isolation:isolate;min-height:155px;align-items:flex-end}
+.course-art .topic-illustration{position:absolute;width:min(66%,280px);height:auto;top:0;right:0;z-index:-1;max-height:100%;object-fit:contain}
+.course-art:has(.topic-illustration) b{font-size:1.5rem;background:#ffffffc9;border-radius:8px;padding:6px 9px}
+.course-art:has(.topic-illustration) i{display:none}
+.course-art:has(.topic-illustration) span{max-width:55%;background:#ffffffd9;padding:5px 8px;border-radius:6px;overflow-wrap:anywhere}
+.hero-illustration{width:100%;height:auto;aspect-ratio:560/216;display:block;margin:8px 0 14px;border-radius:15px}
+.home-feature{position:relative;isolation:isolate;overflow:hidden}
+.home-feature>.topic-illustration{width:min(38%,190px);height:auto;align-self:flex-end;margin:-8px -4px -8px 0}
+.illustrated-intro{display:flow-root;position:relative;min-width:0}
+.illustrated-intro>.topic-illustration{float:right;width:clamp(120px,25%,260px);height:auto;margin:0 0 12px 20px}
+.illustrated-intro>.actions{clear:both}
+@media(prefers-reduced-motion:no-preference){.hero-illustration{animation:visual-arrive .55s ease-out both}.workbench-card,.toolkit-card{transition:background-color .18s,border-color .18s,transform .18s}@media(hover:hover){.workbench-card:hover,.toolkit-card:hover{transform:translateY(-2px)}}}
+@keyframes visual-arrive{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:800px){.illustrated-intro>.topic-illustration{width:140px}.course-art .topic-illustration{width:min(70%,250px)}}
+@media(max-width:620px){.illustrated-intro>.topic-illustration{float:none;display:block;width:144px;margin:0 0 12px auto}.course-art{min-height:132px}.home-feature>.topic-illustration{width:120px}.hero-illustration{margin:6px 0 12px}.hero-copy,.hero-workbench,.header-inner>*{min-width:0}.hero-kicker{max-width:100%;white-space:normal;overflow-wrap:anywhere}.workbench-card strong,.workbench-card small{overflow-wrap:anywhere}.footer-inner>*{min-width:0}.footer-brand .brand{white-space:normal}.lab select,.lab input,.lab textarea,.lab button{max-inline-size:100%}}
+/* Desktop browser at 320px: intrinsic sizing of inline controls and long words must not widen the document. */
+@media(max-width:400px){.section,.v3-hero,.header-inner,.footer-inner,.footer-bottom{padding-inline:16px}.home-hero h1,.catalog-intro h1{overflow-wrap:anywhere}.workbench-grid,.metric-grid,.footer-inner{grid-template-columns:repeat(2,minmax(0,1fr))}.workbench-card{min-width:0}.option{overflow-wrap:anywhere}.field,fieldset,form,article{min-width:0;max-width:100%}.section select:not(.field select){display:block;width:100%;margin-inline:0}.footer-brand p{overflow-wrap:anywhere}.site-header .brand{flex-shrink:1}.menu-toggle{flex-shrink:0}}
+@media(prefers-reduced-motion:reduce){.hero-illustration,.workbench-card,.toolkit-card{animation:none;transition:none;transform:none}}
+@media print{.topic-illustration,.hero-illustration{display:none!important}}

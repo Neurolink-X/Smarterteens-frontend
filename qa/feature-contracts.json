@@ -36,7 +36,8 @@
         "app/not-found.jsx",
         "app/privacy/page.jsx",
         "app/legacy/[feature]/page.jsx",
-        "next.config.mjs"
+        "next.config.mjs",
+        "app/visual-art.jsx"
       ],
       "tests": [
         "e2e/public.spec.mjs",

@@ -92,9 +92,11 @@ test("shared layout rail and controls remain within viewport at narrow, tablet a
   await page.setViewportSize({width,height:900});
   for(const route of ["/","/courses","/course/money","/labs/finance","/coaching","/student/portfolio"]){
    await page.goto(route);
-   await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
+   await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),route+" at "+width).toBe(true);
    const result=await page.evaluate(()=>{const header=document.querySelector(".header-inner").getBoundingClientRect();const section=document.querySelector("main>section").getBoundingClientRect();const visible=[...document.querySelectorAll("main button,main input:not([type=hidden]),main select,main textarea")].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=="hidden");return {rail:Math.abs(header.left-section.left)<=2&&Math.abs(header.right-section.right)<=2,controls:visible.every(e=>{const r=e.getBoundingClientRect();return r.left>=-2&&r.right<=innerWidth+2;})};});
    expect(result,route+" at "+width).toEqual({rail:true,controls:true});
   }
  }
 });
+
+test("local hero and course illustrations load without remote assets; reduced motion is respected",async({page})=>{await page.emulateMedia({reducedMotion:"reduce"});await page.goto("/");const hero=page.locator(".hero-illustration");await expect(hero).toBeVisible();await expect.poll(()=>hero.evaluate(e=>e.complete&&e.naturalWidth>0)).toBe(true);await expect(hero).toHaveCSS("animation-name","none");await page.goto("/courses");const art=page.locator(".course-art img");await expect(art).toHaveCount(courses.length);for(const img of await art.all()){await img.scrollIntoViewIfNeeded();await expect.poll(()=>img.evaluate(e=>e.complete&&e.naturalWidth>0)).toBe(true);expect(await img.getAttribute("src")).toMatch(/^\/visuals\/[a-z-]+\.svg$/);expect(await img.getAttribute("loading")).toBe("lazy");}});
