@@ -7,7 +7,7 @@ import {evidenceFields,normalizePortfolio,saveEvidence} from "../../../lib/proje
 const key="st-project-portfolio-v1",empty=()=>Object.fromEntries(evidenceFields.map(k=>[k,""]));
 const labels={goal:"Goal and prediction",method:"Method and materials",result:"Observed result or artifact description",reflection:"What would you improve?"};
 export default function Portfolio(){const [entries,E]=useState([]),[course,C]=useState(courses[0].id),[draft,D]=useState(empty),[ready,R]=useState(false),[notice,N]=useState("");
- useEffect(()=>{try{E(normalizePortfolio(JSON.parse(localStorage.getItem(key)||"[]")));}catch{N("Device storage unavailable.");}finally{R(true);}},[]);
+ useEffect(()=>{try{const saved=normalizePortfolio(JSON.parse(localStorage.getItem(key)||"[]"));E(saved);const first=saved.find(x=>x.course===courses[0].id);if(first)D(Object.fromEntries(evidenceFields.map(k=>[k,first[k]])));}catch{N("Device storage unavailable.");}finally{R(true);}},[]);
  function persist(next){E(next);try{localStorage.setItem(key,JSON.stringify(next));N("Saved on this device.");}catch{N("Device storage unavailable. Evidence is available in this session only.");}}
  function choose(id){C(id);const found=entries.find(x=>x.course===id);D(found?Object.fromEntries(evidenceFields.map(k=>[k,found[k]])):empty());N("");}
  function save(e){e.preventDefault();try{let latest=entries;try{latest=normalizePortfolio(JSON.parse(localStorage.getItem(key)||"[]"));}catch{}persist(saveEvidence(latest,{course,...draft}));}catch(e){N(e.message);}}
